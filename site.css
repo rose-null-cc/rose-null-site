@@ -130,3 +130,25 @@ main.acc:not(.cl) .pose img { width: auto; max-width: 100%; max-height: 72vh }  
 main.acc:not(.cl) .ouv { display: block; padding-block: 0 14vh }
 .pied { border-top: 0; color: var(--doux) }
 .acc > #bio:first-of-type, .acc #bio { border-top: 0 } .acc #bio { margin-bottom: 40px }
+/* affiche (05/12) : un patch Pd posé sur le rendu ; toutes les cotes suivent la largeur (cqw) */
+.affiche { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: 2.4cqw 5cqw; margin: 0 0 12vh; container-type: inline-size }
+.affiche:hover, .affiche:focus-visible { text-decoration: none }
+.affiche > span { display: block }
+.affiche .nom { grid-column: 1 / -1; font-size: 18.4cqw; line-height: .8; letter-spacing: -.075em; margin-left: -.06em; white-space: nowrap }
+.affiche .vue { grid-column: 1 / -1; position: relative; line-height: 0 }
+.affiche .vue img { width: 100%; height: auto; display: block }
+.affiche .vue svg { position: absolute; inset: 0; width: 100%; height: 100%; font-family: var(--texte); font-size: 26px }
+.affiche .vue path { stroke: #000; stroke-width: 2.4; fill: none } .affiche .vue circle { fill: var(--c4) }
+.affiche .vue .boite { fill: #fff; stroke: #000; stroke-width: 2.4 } .affiche .vue .port { fill: #000 } .affiche .vue text { fill: #000 }
+.affiche .fiche span { display: flex; align-items: baseline; gap: 10px; padding: 3px 0; font-size: max(13px, 1.25cqw) }
+.affiche .fiche b { font-weight: 400 } .affiche .fiche i { flex: 1; border-bottom: 1px dotted var(--doux); transform: translateY(-4px) }
+.affiche .fiche em { font-style: normal; color: var(--doux) }
+.affiche .envoi { display: flex; flex-direction: column; align-items: flex-end; justify-content: space-between; gap: 16px }
+.affiche .message { border: 2px solid #000; padding: .5em 1.9em .5em .7em; font-size: max(17px, 2.1cqw);
+  clip-path: polygon(0 0, 100% 0, calc(100% - .7em) 25%, calc(100% - .7em) 75%, 100% 100%, 0 100%); background: #000; color: #fff }
+.affiche:hover .message, .affiche:focus-visible .message { background: var(--c4); border-color: var(--c4); color: #000 }
+.affiche .num { font-size: 7cqw; line-height: .8; letter-spacing: -.07em }
+@media (max-width: 700px) {
+  .affiche { grid-template-columns: minmax(0, 1fr); gap: 20px }
+  .affiche .vue svg { display: none }
+  .affiche .envoi { flex-direction: row-reverse; align-items: center } .affiche .num { font-size: 12cqw } }
