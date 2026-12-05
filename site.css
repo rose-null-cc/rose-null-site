@@ -139,7 +139,9 @@ main.acc:not(.cl) .ouv { display: block; padding-block: 0 14vh }
 .affiche .nom { grid-column: 1 / -1; font-size: 18.4cqw; line-height: .8; letter-spacing: -.075em; margin-left: -.06em; white-space: nowrap }
 .affiche .vue { grid-column: 1 / -1; position: relative; line-height: 0 }
 .affiche .vue img { width: 100%; height: auto; display: block }
-.affiche .vue svg { position: absolute; inset: 0; width: 100%; height: 100%; font-family: var(--texte); font-size: 26px }
+/* annotations dans la police de Pure Data (Louis, 05/12), servie par le site */
+@font-face { font-family: "DejaVu Pd"; src: url("medias/DejaVuSansMono.ttf") format("truetype"); font-display: swap }
+.affiche .vue svg { position: absolute; inset: 0; width: 100%; height: 100%; font-family: "DejaVu Pd", var(--texte); font-size: 26px }
 .affiche .vue path { stroke: #000; stroke-width: 2.4; fill: none } .affiche .vue circle { fill: var(--c4) }
 .affiche .vue .boite { fill: #fff; stroke: #000; stroke-width: 2.4 } .affiche .vue .port { fill: #000 } .affiche .vue text { fill: #000 }
 .affiche .fiche span { display: flex; align-items: baseline; gap: 10px; padding: 3px 0; font-size: max(13px, 1.25cqw) }
