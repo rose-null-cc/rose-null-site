@@ -6,6 +6,8 @@
 * { box-sizing: border-box }
 body { margin: 0; background: var(--bg); color: var(--encre); font-family: var(--texte); font-size: 13px; line-height: 1.45;
   padding: env(safe-area-inset-top, 0px) max(16px, env(safe-area-inset-right, 0px)) 0 max(16px, env(safe-area-inset-left, 0px)) }
+/* grille de points d'un patch Pd, sur toutes les pages (Louis, 05/12) */
+body { background-image: radial-gradient(#d9d9d9 1px, transparent 1px); background-size: 24px 24px; background-position: -1px -1px }
 a { color: inherit; text-decoration: none }
 a:hover, a:focus-visible { text-decoration: underline; text-underline-offset: 2px; outline: none }
 .haut { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); text-align: center; padding-block: 9px }
