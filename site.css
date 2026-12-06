@@ -155,6 +155,8 @@ main.acc:not(.cl) .pose img { width: auto; max-width: 100%; max-height: 72vh }  
 .ab .mix .tx .conduite li { padding: 3px 0 }
 .ab .mix > .md > figure > .cadre { aspect-ratio: 16 / 9 }
 .ab .mix .paire .cadre { aspect-ratio: auto }
+/* la vidéo glanes (image utile 1080 × 892, bandes noires retirées) : jamais recadrée */
+.ab .mix > .md > figure > .cadre.film { aspect-ratio: 1080 / 892 }
 .ab .egal { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(12px, 2vw, 28px) } .ab .egal .cadre { aspect-ratio: 3 / 2 }
 .ab .bande .cadre { aspect-ratio: 16 / 9 }
 .ab figure { opacity: 0; transform: translateY(22px); transition: opacity .9s ease, transform .9s cubic-bezier(.2, .7, .2, 1) } .ab figure.v { opacity: 1; transform: none }

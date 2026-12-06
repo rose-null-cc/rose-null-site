@@ -106,12 +106,14 @@ a { color: inherit; text-decoration: none }
 .sommaire .n { font-size: 13px; letter-spacing: 0; color: var(--doux); width: 2.6em; flex: none }
 .sommaire:hover a { opacity: .15 } .sommaire a:hover, .sommaire a:focus-visible { opacity: 1; outline: none }
 .sommaire a:hover .n { color: var(--c4) }
-.trajet-b { max-width: 360px; color: var(--doux) }
-.trajet-b svg { width: 100%; height: auto }
-.trajet .bloc rect { fill: var(--bg); stroke: var(--encre); stroke-width: 1.2 } .trajet .bloc.fort rect { fill: var(--encre) }
-.trajet .bloc text { font-family: var(--mono); font-size: 14px; text-anchor: middle; fill: var(--encre) } .trajet .bloc.fort text { fill: var(--bg) }
-.trajet path { fill: none; stroke: var(--encre); stroke-width: 1.2 } .trajet path.pointille { stroke-dasharray: 3 4 }
-.trajet .pointe { fill: var(--encre); stroke: none } .trajet .pt { font-family: var(--mono); font-size: 12px; fill: var(--doux) } .trajet .pt.fin { text-anchor: middle }
+/* le chemin du son (06/12, Louis : plus lisible et plus visible) : pleine largeur, grands caractères */
+.trajet-b { grid-column: 1 / -1; max-width: 1180px; color: var(--encre); margin-top: 6vh }
+.trajet-b p { margin: 0 0 10px; font-size: 18px }
+.trajet-b svg { width: 100%; height: auto; display: block }
+.trajet .bloc rect { fill: var(--bg); stroke: var(--encre); stroke-width: 1.6 } .trajet .bloc.fort rect { fill: var(--encre) }
+.trajet .bloc text { font-family: var(--mono); font-size: 20px; text-anchor: middle; fill: var(--encre) } .trajet .bloc.fort text { fill: var(--bg) }
+.trajet path { fill: none; stroke: var(--encre); stroke-width: 1.6 } .trajet path.pointille { stroke-dasharray: 3 4 }
+.trajet .pointe { fill: var(--encre); stroke: none } .trajet .pt { font-family: var(--mono); font-size: 16px; fill: var(--encre); fill-opacity: .72 } .trajet .pt.fin { text-anchor: middle }
 /* sections */
 .sec { padding-block: 12vh 4vh; border-top: 1px solid var(--encre) }
 .sec .tete { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; margin-bottom: 5vh }
@@ -195,7 +197,7 @@ footer { border-top: 1px solid var(--encre); padding-block: 14px 40px; color: va
   .corps { grid-template-columns: minmax(0, 1fr) } .texte { position: static; max-width: none }
   .f.m, .f.s { width: 100% } .f.xs { width: 60% } .pose .f:nth-child(n) { margin-top: 0; margin-left: 0 }
   .item summary { grid-template-columns: 2.2em minmax(0, 1fr) } .item .court { grid-column: 2; justify-self: start; text-align: left }
-  .fiche { padding-left: 0 } .ouv { grid-template-columns: minmax(0, 1fr) } .trajet-b { max-width: none }
+  .fiche { padding-left: 0 } .ouv { grid-template-columns: minmax(0, 1fr) } .trajet-b { max-width: none; overflow-x: auto } .trajet-b svg { min-width: 720px }
   #update .maj { grid-template-columns: minmax(0, 1fr) } #update .ver { grid-row: auto } #update .maj .pose { grid-column: 1 }
   .ecr img.oled { right: 0; bottom: 0 } .apercu { display: none } }
 @media (hover: none) { .apercu { display: none } .sommaire:hover a, .liste:hover .item:not([open]) summary { opacity: 1 } }
