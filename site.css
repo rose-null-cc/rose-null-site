@@ -124,6 +124,15 @@ main.acc:not(.cl) .pose img { width: auto; max-width: 100%; max-height: 72vh }  
 @media (max-width: 860px) {
   main.acc:not(.cl) .pose figure { margin: 0 0 -9vw !important } main.acc:not(.cl) .pose img { max-height: 60vh }
   .pose .q1, .pose .q3, .pose .q6 { grid-column: 1 / -1 } .pose .q2, .pose .q5 { grid-column: 4 / -1 } .pose .q4, .pose .q7 { grid-column: 1 / span 9 } }
+/* menu en tête d'accueil : quatre entrées, pictogramme + mot */
+.tuiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(10px, 1.6vw, 24px); margin: 2vh 0 5vh }
+.tu { display: grid; gap: 6px; border-top: 1px solid var(--encre); padding-top: 12px; transition: opacity .2s }
+.tuiles:hover .tu { opacity: .35 } .tuiles .tu:hover, .tuiles .tu:focus-visible { opacity: 1; outline: none }
+.tu .vi { display: block; height: clamp(64px, 8vw, 104px); line-height: 0 }
+.tu .vi svg, .tu .vi img { height: 100%; width: auto; max-width: 100%; display: block; object-fit: contain; object-position: left }
+.tu .mt { font-size: clamp(26px, 3.4vw, 46px); line-height: 1; letter-spacing: -.05em } .tu .sm { color: var(--doux); font-size: 12px }
+.tu:hover .vi svg [fill="var(--c4)"] { fill: var(--c4) }
+@media (max-width: 860px) { .tuiles { grid-template-columns: repeat(2, minmax(0, 1fr)) } }
 /* images en rangées nettes façon ableton.com (06/12, Louis) : pleine largeur, deux colonnes, bande vidéo ; un mot repère sous chaque image */
 .ab { overflow-x: clip; padding-bottom: 12vh }
 .ab-rang { margin: 0 0 clamp(36px, 7vw, 96px) }
