@@ -136,13 +136,21 @@ main.acc:not(.cl) .pose img { width: auto; max-width: 100%; max-height: 72vh }  
 .ab figcaption .n { color: var(--encre) }
 .ab .large { width: 100vw; margin-left: calc(50% - 50vw) } .ab .large .cadre { aspect-ratio: 16 / 7 } .ab .large figcaption { padding-inline: 16px }
 /* atelier (4:3) et bureau (3:4) sans recadrage (Louis, 06/12) : colonnes 16:9, donc la même hauteur */
-.ab .deux { display: grid; grid-template-columns: minmax(0, 16fr) minmax(0, 9fr); gap: clamp(12px, 2vw, 28px); align-items: start }
-.ab .deux .cadre { height: auto } .ab .deux .cadre img { height: auto; object-fit: fill }
+.ab .paire { display: grid; grid-template-columns: minmax(0, 16fr) minmax(0, 9fr); gap: clamp(12px, 2vw, 28px); align-items: start }
+.ab .paire .cadre { height: auto } .ab .paire .cadre img { height: auto; object-fit: fill }
+/* texte à gauche (reste en haut pendant le défilement), image à droite */
+.ab .mix { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: clamp(20px, 4vw, 64px); align-items: start }
+.ab .mix .tx { position: sticky; top: 60px }
+.ab .mix .tx h2.etiq { margin: 0 0 14px; font-size: 13px; font-weight: 400; color: var(--doux); letter-spacing: 0; line-height: 1.5 }
+.ab .mix .tx p { margin: 0 0 12px; max-width: 44ch }
+.ab .mix .tx .conduite li { padding: 3px 0 }
+.ab .mix > .md > figure > .cadre { aspect-ratio: 16 / 9 }
+.ab .mix .paire .cadre { aspect-ratio: auto }
 .ab .egal { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(12px, 2vw, 28px) } .ab .egal .cadre { aspect-ratio: 3 / 2 }
 .ab .bande .cadre { aspect-ratio: 16 / 9 }
 .ab figure { opacity: 0; transform: translateY(22px); transition: opacity .9s ease, transform .9s cubic-bezier(.2, .7, .2, 1) } .ab figure.v { opacity: 1; transform: none }
 @media (prefers-reduced-motion: reduce) { .ab figure { opacity: 1; transform: none; transition: none } .ab .cadre img { transition: none } }
-@media (max-width: 860px) { .ab .deux, .ab .egal { grid-template-columns: minmax(0, 1fr) } .ab .large .cadre { aspect-ratio: 4 / 3 } }
+@media (max-width: 860px) { .ab .paire, .ab .egal, .ab .mix { grid-template-columns: minmax(0, 1fr) } .ab .mix .tx { position: static } }
 /* l'image d'abord (20/11) : elle remplit le premier écran ; les mots viennent en descendant */
 .ecran1 { height: calc(100svh - 44px); margin: 0 0 12vh }
 .ecran1 .photo { height: 100%; margin: 0 }
