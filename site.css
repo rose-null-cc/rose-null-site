@@ -124,6 +124,25 @@ main.acc:not(.cl) .pose img { width: auto; max-width: 100%; max-height: 72vh }  
 @media (max-width: 860px) {
   main.acc:not(.cl) .pose figure { margin: 0 0 -9vw !important } main.acc:not(.cl) .pose img { max-height: 60vh }
   .pose .q1, .pose .q3, .pose .q6 { grid-column: 1 / -1 } .pose .q2, .pose .q5 { grid-column: 4 / -1 } .pose .q4, .pose .q7 { grid-column: 1 / span 9 } }
+/* images en rangées nettes façon ableton.com (06/12, Louis) : pleine largeur, deux colonnes, bande vidéo ; un mot repère sous chaque image */
+.ab { overflow-x: clip; padding-bottom: 12vh }
+.ab-rang { margin: 0 0 clamp(36px, 7vw, 96px) }
+.ab figure { margin: 0 }
+.ab .cadre { position: relative; overflow: hidden; background: #ececec; line-height: 0 }
+.ab .cadre a { display: block; height: 100% }
+.ab .cadre img, .ab .cadre video { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .8s cubic-bezier(.2, .7, .2, 1) }
+.ab .cadre:hover img { transform: scale(1.03) }
+.ab figcaption { display: flex; gap: 10px; margin-top: 8px; color: var(--doux); font-size: 12px; line-height: 1.3 }
+.ab figcaption .n { color: var(--encre) }
+.ab .large { width: 100vw; margin-left: calc(50% - 50vw) } .ab .large .cadre { aspect-ratio: 16 / 7 } .ab .large figcaption { padding-inline: 16px }
+/* atelier (4:3) et bureau (3:4) sans recadrage (Louis, 06/12) : colonnes 16:9, donc la même hauteur */
+.ab .deux { display: grid; grid-template-columns: minmax(0, 16fr) minmax(0, 9fr); gap: clamp(12px, 2vw, 28px); align-items: start }
+.ab .deux .cadre { height: auto } .ab .deux .cadre img { height: auto; object-fit: fill }
+.ab .egal { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(12px, 2vw, 28px) } .ab .egal .cadre { aspect-ratio: 3 / 2 }
+.ab .bande .cadre { aspect-ratio: 16 / 9 }
+.ab figure { opacity: 0; transform: translateY(22px); transition: opacity .9s ease, transform .9s cubic-bezier(.2, .7, .2, 1) } .ab figure.v { opacity: 1; transform: none }
+@media (prefers-reduced-motion: reduce) { .ab figure { opacity: 1; transform: none; transition: none } .ab .cadre img { transition: none } }
+@media (max-width: 860px) { .ab .deux, .ab .egal { grid-template-columns: minmax(0, 1fr) } .ab .large .cadre { aspect-ratio: 4 / 3 } }
 /* l'image d'abord (20/11) : elle remplit le premier écran ; les mots viennent en descendant */
 .ecran1 { height: calc(100svh - 44px); margin: 0 0 12vh }
 .ecran1 .photo { height: 100%; margin: 0 }
