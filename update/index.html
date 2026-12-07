@@ -181,6 +181,7 @@ html.creme .ecr { background: #d9cbae }
 #update .maj .pose { grid-column: 2 }
 .apercu { position: fixed; z-index: 20; top: 0; left: 0; width: 340px; pointer-events: none; opacity: 0; transition: opacity .2s; transform: translate(-50%, -50%); line-height: 0 }
 .apercu.on { opacity: 1 } .apercu img { width: 100%; image-rendering: pixelated }
+.apercu.ico { width: 230px } .apercu.ico img { image-rendering: auto }
 .facade { width: 100%; height: auto; display: block }
 .facade .corps { fill: var(--plan); stroke: var(--trait); stroke-width: 2 }
 .facade .cadre { fill: var(--vitre) }
@@ -245,7 +246,7 @@ footer { border-top: 1px solid var(--encre); padding-block: 14px 40px; color: va
     if (Math.abs(x - tx) + Math.abs(y - ty) > .5) requestAnimationFrame(pas); else anime = false; }
   document.querySelectorAll('[data-img]').forEach(function (l) {
     if (!l.dataset.img) return;
-    l.addEventListener('mouseenter', function (e) { if (l.parentElement.open) return; im.src = l.dataset.img; x = tx = cible(); y = ty = e.clientY; a.classList.add('on'); pas(); });
+    l.addEventListener('mouseenter', function (e) { if (l.parentElement.open) return; a.classList.toggle('ico', l.dataset.img.indexOf('data:image/svg') === 0); im.src = l.dataset.img; x = tx = cible(); y = ty = e.clientY; a.classList.add('on'); pas(); });
     l.addEventListener('mousemove', function (e) { y = e.clientY; x = cible(); if (!anime) { anime = true; requestAnimationFrame(pas); } });
     l.addEventListener('mouseleave', function () { a.classList.remove('on'); });
     l.addEventListener('click', function () { a.classList.remove('on'); });
