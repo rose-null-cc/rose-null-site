@@ -154,6 +154,7 @@ main.acc:not(.cl) .pose img { width: auto; max-width: 100%; max-height: 72vh }  
 .emb-go { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: pointer; color: #fff; font: inherit; display: grid; place-items: center }
 .emb-go img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .7s cubic-bezier(.2, .7, .2, 1), opacity .3s }
 .emb-go:hover img { transform: scale(1.04) } .emb-go:focus-visible { outline: 2px solid var(--c4); outline-offset: -4px }
+.emb-titre { position: absolute; left: 14px; right: 14px; top: 14px; color: #fff; font-size: 13px; line-height: 1.35; text-align: left; overflow-wrap: anywhere }
 .emb .play { position: relative; z-index: 1; font-size: 13px; letter-spacing: .08em; background: rgba(0, 0, 0, .72); padding: 8px 14px; transition: background .2s }
 .emb-go:hover .play, .emb-go:focus-visible .play { background: var(--c4) }
 .emb.ig { background: #0b0b0d } .emb.ig .emb-go { grid-template-rows: 1fr auto auto 1fr; justify-items: center; gap: 10px }
