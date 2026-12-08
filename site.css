@@ -185,8 +185,15 @@ main.acc:not(.cl) .pose img { width: auto; max-width: 100%; max-height: 72vh }  
 /* la bio : moitié de la page, grands caractères, la première phrase plus grande encore */
 .ab .mix.bio-fort { grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); margin-top: clamp(24px, 5vw, 64px) }
 .ab .mix.bio-fort .tx h2.etiq { font-size: 13px; margin-bottom: 18px }
-.ab .mix.bio-fort .tx p { max-width: none; font-size: clamp(17px, 1.7vw, 22px); line-height: 1.45; letter-spacing: -.01em }
-.ab .mix.bio-fort .tx p:first-of-type { font-size: clamp(22px, 2.6vw, 34px); line-height: 1.25; letter-spacing: -.03em; margin-bottom: 22px }
+.ab .mix.bio-fort { align-items: stretch }
+/* la bio (08/12, Louis : « la même police que dans sons », « en hauteur ») : police de Pure Data, texte aligné à gauche, la photo prend toute la hauteur du texte */
+.ab .mix.bio-fort .tx { position: static; font-family: "DejaVu Pd", var(--texte) }
+.ab .mix.bio-fort .tx p { max-width: none; font-size: clamp(14px, 1.2vw, 16px); line-height: 1.65; letter-spacing: 0; margin: 0 0 16px }
+/* 08/12 (Louis : « plus petit et minimaliste, seuls les mots importants légèrement plus grands ») : un seul corps de texte, petit ; les mots importants à peine plus grands */
+.ab .mix.bio-fort .tx strong, .ab .mix.bio-fort .tx .gros { font-weight: 700; font-size: 1.25em; letter-spacing: -.075em; line-height: 1 }   /* le vrai Bold de DejaVu Sans Mono (celui de Pure Data), un peu plus gros mais resserré : la largeur de chaque lettre reste celle du texte normal */
+.ab .mix.bio-fort { min-height: clamp(240px, 24vw, 340px) }
+.ab .mix.bio-fort > .md, .ab .mix.bio-fort > .md > figure, .ab .mix.bio-fort > .md > figure > .cadre { height: 100% }
+.ab .mix.bio-fort > .md > figure > .cadre { aspect-ratio: auto } .ab .mix.bio-fort .cadre img { object-position: 28% 50% }
 .ab .mix .tx .conduite li { padding: 3px 0 }
 .ab .mix > .md > figure > .cadre { aspect-ratio: 16 / 9 }
 .ab .mix .paire .cadre { aspect-ratio: auto }
@@ -196,7 +203,8 @@ main.acc:not(.cl) .pose img { width: auto; max-width: 100%; max-height: 72vh }  
 .ab .bande .cadre { aspect-ratio: 16 / 9 }
 .ab figure { opacity: 0; transform: translateY(22px); transition: opacity .9s ease, transform .9s cubic-bezier(.2, .7, .2, 1) } .ab figure.v { opacity: 1; transform: none }
 @media (prefers-reduced-motion: reduce) { .ab figure { opacity: 1; transform: none; transition: none } .ab .cadre img { transition: none } }
-@media (max-width: 860px) { .ab .paire, .ab .egal, .ab .mix { grid-template-columns: minmax(0, 1fr) } .ab .mix .tx { position: static } }
+@media (max-width: 860px) { .ab .paire, .ab .egal, .ab .mix { grid-template-columns: minmax(0, 1fr) } .ab .mix .tx { position: static }
+  .ab .mix.bio-fort > .md, .ab .mix.bio-fort > .md > figure { height: auto } .ab .mix.bio-fort > .md > figure > .cadre { height: auto; aspect-ratio: 16 / 9 } }
 /* l'image d'abord (20/11) : elle remplit le premier écran ; les mots viennent en descendant */
 .ecran1 { height: calc(100svh - 44px); margin: 0 0 12vh }
 .ecran1 .photo { height: 100%; margin: 0 }
@@ -213,7 +221,8 @@ main.acc:not(.cl) .ouv { display: block; padding-block: 0 14vh }
 .affiche .vue { grid-column: 1 / -1; position: relative; line-height: 0 }
 .affiche .vue img { width: 100%; height: auto; display: block }
 /* annotations dans la police de Pure Data (Louis, 05/12), servie par le site */
-@font-face { font-family: "DejaVu Pd"; src: url("medias/DejaVuSansMono.ttf") format("truetype"); font-display: swap }
+@font-face { font-family: "DejaVu Pd"; font-weight: 400; src: url("medias/DejaVuSansMono.ttf") format("truetype"); font-display: swap }
+@font-face { font-family: "DejaVu Pd"; font-weight: 700; src: url("medias/DejaVuSansMono-Bold.ttf") format("truetype"); font-display: swap }
 .affiche .vue svg { position: absolute; inset: 0; width: 100%; height: 100%; font-family: "DejaVu Pd", var(--texte); font-size: 26px }
 .affiche .vue path { stroke: #000; stroke-width: 2.4; fill: none } .affiche .vue circle { fill: var(--c4) }
 .affiche .vue .boite { fill: #fff; stroke: #000; stroke-width: 2.4 } .affiche .vue .port { fill: #000 } .affiche .vue text { fill: #000 }
