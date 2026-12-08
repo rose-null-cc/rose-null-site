@@ -133,8 +133,38 @@ main.acc:not(.cl) .pose img { width: auto; max-width: 100%; max-height: 72vh }  
 .tu .mt { font-size: clamp(26px, 3.4vw, 46px); line-height: 1; letter-spacing: -.05em } .tu .sm { color: var(--doux); font-size: 12px }
 .tu:hover .vi svg [fill="var(--c4)"] { fill: var(--c4) }
 @media (max-width: 860px) { .tuiles { grid-template-columns: repeat(2, minmax(0, 1fr)) } }
+/* page liens (08/12) : lecteurs à la demande, instagram en tête */
+.lv-page .lv { border-top: 1px solid var(--encre); padding-block: 5vh 8vh }
+.lv-tete { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 4vh }
+.lv-tete h2 { margin: 0; font-weight: 400; font-size: clamp(48px, 9vw, 130px); line-height: .85; letter-spacing: -.07em }
+.lv-tete p { margin: 0; color: var(--doux); font-size: 12px }
+.lv-nav { display: flex; gap: 22px; flex-wrap: wrap; padding: 3vh 0 4vh; font-size: 13px } .lv-nav a { color: var(--doux) } .lv-nav a:hover, .lv-nav a:focus-visible { color: var(--encre); outline: none }
+.lv-grille { display: grid; gap: clamp(14px, 2vw, 28px) }
+.lv-grille.ig3 { grid-template-columns: repeat(3, minmax(0, 1fr)) }
+.lv-grille.sp3 { grid-template-columns: repeat(3, minmax(0, 1fr)) }
+/* vidéos : 12 colonnes, la première sur 8 colonnes et deux rangs, les deux suivantes à côté, les autres quatre par rangée */
+.lv-grille.yt { grid-template-columns: repeat(12, minmax(0, 1fr)) } .lv-grille.yt .lc { grid-column: span 3 }
+.lv-grille.yt .lc.grand { grid-column: span 8; grid-row: span 2 } .lv-grille.yt .lc:nth-child(2), .lv-grille.yt .lc:nth-child(3) { grid-column: span 4 }
+.lc { margin: 0; display: grid; gap: 8px; align-content: start }
+.lc figcaption { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; align-items: baseline; font-size: 13px }
+.lc .t { color: var(--encre); overflow-wrap: anywhere; min-width: 0 } .lc .s { grid-column: 1; color: var(--doux); font-size: 12px } .lc .ext { grid-column: 2; grid-row: 1 / span 2; color: var(--doux); font-size: 12px; white-space: nowrap }
+.lc .ext:hover, .lc .ext:focus-visible { color: var(--c4); outline: none }
+.emb { position: relative; aspect-ratio: var(--r, 16 / 9); background: #0b0b0d; overflow: hidden }
+.emb iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #fff }
+.emb-go { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: pointer; color: #fff; font: inherit; display: grid; place-items: center }
+.emb-go img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .7s cubic-bezier(.2, .7, .2, 1), opacity .3s }
+.emb-go:hover img { transform: scale(1.04) } .emb-go:focus-visible { outline: 2px solid var(--c4); outline-offset: -4px }
+.emb .play { position: relative; z-index: 1; font-size: 13px; letter-spacing: .08em; background: rgba(0, 0, 0, .72); padding: 8px 14px; transition: background .2s }
+.emb-go:hover .play, .emb-go:focus-visible .play { background: var(--c4) }
+.emb.ig { background: #0b0b0d } .emb.ig .emb-go { grid-template-rows: 1fr auto auto 1fr; justify-items: center; gap: 10px }
+.emb.ig .ig-g { grid-row: 2; display: block; width: 64px } .emb.ig .ig-g svg { width: 100%; height: auto; fill: #fff; stroke: none }
+.emb.ig .ig-t { grid-row: 3; color: #9a9a9a; font-size: 12px } .emb.ig .play { grid-row: 4; align-self: start; margin-top: 10px }
+@media (max-width: 860px) { .lv-grille.ig3, .lv-grille.sp3 { grid-template-columns: minmax(0, 1fr) } .lv-grille.yt { grid-template-columns: minmax(0, 1fr) } .lv-grille.yt .lc, .lv-grille.yt .lc.grand, .lv-grille.yt .lc:nth-child(2), .lv-grille.yt .lc:nth-child(3) { grid-column: auto; grid-row: auto }
+  .emb.ig { max-height: 80vh } }
+@media (prefers-reduced-motion: reduce) { .emb-go img { transition: none } }
 /* images en rangées nettes façon ableton.com (06/12, Louis) : pleine largeur, deux colonnes, bande vidéo ; un mot repère sous chaque image */
 .ab { overflow-x: clip; padding-bottom: 12vh }
+.ab.ab-haut { padding-bottom: 4vh } .ab.ab-haut .bio-fort { margin-top: 0; margin-bottom: 0 } .ab-haut .ab-rang { margin-bottom: 0 }
 .ab-rang { margin: 0 0 clamp(36px, 7vw, 96px) }
 .ab figure { margin: 0 }
 .ab .cadre { position: relative; overflow: hidden; background: #ececec; line-height: 0 }
