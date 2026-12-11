@@ -1,13 +1,14 @@
-/* rose.null — site. Papier blanc, une seule police façon code (mono) en petit corps, le nom en grandes capitales
-   géométriques sur la première image ; ensuite des images de tailles différentes posées librement, avec beaucoup de blanc. */
-:root { --bg: #ffffff; --encre: #000000; --doux: #6f6f6f; --c4: #ff5b1f;
-  --texte: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace; --nom: "Jost", "Futura", "Century Gothic", "Avenir Next", sans-serif;
+/* rose.null — site. Papier blanc, une seule famille façon code (mono) en petit corps : DejaVu Sans Mono (celle de Pure Data) pour la bio, l'affiche et les patchs,
+   la police mono du système ailleurs ; le nom en grandes capitales sur la première image ; ensuite des images de tailles différentes, avec beaucoup de blanc. */
+:root { --bg: #ffffff; --encre: #000000; --doux: #6f6f6f; --c4: #ff5b1f; --blanc: #fff; --noir: #000; --grille: #d9d9d9; --cadre: #ececec; --fond-emb: #0b0b0d;
+  --gris-barre: #707070; --gris-clair: #9a9a9a; --gris-eq: #c4c4c4; --filet: #e2e2e2;
+  --texte: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
   color-scheme: light }
 * { box-sizing: border-box }
 body { margin: 0; background: var(--bg); color: var(--encre); font-family: var(--texte); font-size: 13px; line-height: 1.45;
   padding: env(safe-area-inset-top, 0px) max(16px, env(safe-area-inset-right, 0px)) 0 max(16px, env(safe-area-inset-left, 0px)) }
 /* grille de points d'un patch Pd, sur toutes les pages (Louis, 05/12) */
-body { background-image: radial-gradient(#d9d9d9 1px, transparent 1px); background-size: 24px 24px; background-position: -1px -1px }
+body { background-image: radial-gradient(var(--grille) 1px, transparent 1px); background-size: 24px 24px; background-position: -1px -1px }
 a { color: inherit; text-decoration: none }
 a:hover, a:focus-visible { text-decoration: underline; text-underline-offset: 2px; outline: none }
 .haut { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); text-align: center; padding-block: 9px }
@@ -149,17 +150,17 @@ main.acc:not(.cl) .pose img { width: auto; max-width: 100%; max-height: 72vh }  
 .lc figcaption { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; align-items: baseline; font-size: 13px }
 .lc .t { color: var(--encre); overflow-wrap: anywhere; min-width: 0 } .lc .s { grid-column: 1; color: var(--doux); font-size: 12px } .lc .ext { grid-column: 2; grid-row: 1 / span 2; color: var(--doux); font-size: 12px; white-space: nowrap }
 .lc .ext:hover, .lc .ext:focus-visible { color: var(--c4); outline: none }
-.emb { position: relative; aspect-ratio: var(--r, 16 / 9); background: #0b0b0d; overflow: hidden }
-.emb iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #fff }
-.emb-go { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: pointer; color: #fff; font: inherit; display: grid; place-items: center }
+.emb { position: relative; aspect-ratio: var(--r, 16 / 9); background: var(--fond-emb); overflow: hidden }
+.emb iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: var(--blanc) }
+.emb-go { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: pointer; color: var(--blanc); font: inherit; display: grid; place-items: center }
 .emb-go img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .7s cubic-bezier(.2, .7, .2, 1), opacity .3s }
 .emb-go:hover img { transform: scale(1.04) } .emb-go:focus-visible { outline: 2px solid var(--c4); outline-offset: -4px }
-.emb-titre { position: absolute; left: 14px; right: 14px; top: 14px; color: #fff; font-size: 13px; line-height: 1.35; text-align: left; overflow-wrap: anywhere }
+.emb-titre { position: absolute; left: 14px; right: 14px; top: 14px; color: var(--blanc); font-size: 13px; line-height: 1.35; text-align: left; overflow-wrap: anywhere }
 .emb .play { position: relative; z-index: 1; font-size: 13px; letter-spacing: .08em; background: rgba(0, 0, 0, .72); padding: 8px 14px; transition: background .2s }
 .emb-go:hover .play, .emb-go:focus-visible .play { background: var(--c4) }
-.emb.ig { background: #0b0b0d } .emb.ig .emb-go { grid-template-rows: 1fr auto auto 1fr; justify-items: center; gap: 10px }
-.emb.ig .ig-g { grid-row: 2; display: block; width: 64px } .emb.ig .ig-g svg { width: 100%; height: auto; fill: #fff; stroke: none }
-.emb.ig .ig-t { grid-row: 3; color: #9a9a9a; font-size: 12px } .emb.ig .play { grid-row: 4; align-self: start; margin-top: 10px }
+.emb.ig { background: var(--fond-emb) } .emb.ig .emb-go { grid-template-rows: 1fr auto auto 1fr; justify-items: center; gap: 10px }
+.emb.ig .ig-g { grid-row: 2; display: block; width: 64px } .emb.ig .ig-g svg { width: 100%; height: auto; fill: var(--blanc); stroke: none }
+.emb.ig .ig-t { grid-row: 3; color: var(--gris-clair); font-size: 12px } .emb.ig .play { grid-row: 4; align-self: start; margin-top: 10px }
 @media (max-width: 860px) { .lv-grille.ig3, .lv-grille.sp3 { grid-template-columns: minmax(0, 1fr) } .lv-grille.yt { grid-template-columns: minmax(0, 1fr) } .lv-grille.yt .lc, .lv-grille.yt .lc.grand, .lv-grille.yt .lc:nth-child(2), .lv-grille.yt .lc:nth-child(3) { grid-column: auto; grid-row: auto }
   .emb.ig { max-height: 80vh } }
 @media (prefers-reduced-motion: reduce) { .emb-go img { transition: none } }
@@ -168,13 +169,12 @@ main.acc:not(.cl) .pose img { width: auto; max-width: 100%; max-height: 72vh }  
 .ab.ab-haut { padding-bottom: 4vh } .ab.ab-haut .bio-fort { margin-top: 0; margin-bottom: 0 } .ab-haut .ab-rang { margin-bottom: 0 }
 .ab-rang { margin: 0 0 clamp(36px, 7vw, 96px) }
 .ab figure { margin: 0 }
-.ab .cadre { position: relative; overflow: hidden; background: #ececec; line-height: 0 }
+.ab .cadre { position: relative; overflow: hidden; background: var(--cadre); line-height: 0 }
 .ab .cadre a { display: block; height: 100% }
 .ab .cadre img, .ab .cadre video { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .8s cubic-bezier(.2, .7, .2, 1) }
 .ab .cadre:hover img { transform: scale(1.03) }
 .ab figcaption { display: flex; gap: 10px; margin-top: 8px; color: var(--doux); font-size: 12px; line-height: 1.3 }
 .ab figcaption .n { color: var(--encre) }
-.ab .large { width: 100vw; margin-left: calc(50% - 50vw) } .ab .large .cadre { aspect-ratio: 16 / 7 } .ab .large figcaption { padding-inline: 16px }
 /* atelier (4:3) et bureau (3:4) sans recadrage (Louis, 06/12) : colonnes 16:9, donc la même hauteur */
 .ab .paire { display: grid; grid-template-columns: minmax(0, 16fr) minmax(0, 9fr); gap: clamp(12px, 2vw, 28px); align-items: start }
 .ab .paire .cadre { height: auto } .ab .paire .cadre img { height: auto; object-fit: fill }
@@ -206,6 +206,14 @@ main.acc:not(.cl) .pose img { width: auto; max-width: 100%; max-height: 72vh }  
 @media (prefers-reduced-motion: reduce) { .ab figure { opacity: 1; transform: none; transition: none } .ab .cadre img { transition: none } }
 @media (max-width: 860px) { .ab .paire, .ab .egal, .ab .mix { grid-template-columns: minmax(0, 1fr) } .ab .mix .tx { position: static }
   .ab .mix.bio-fort > .md, .ab .mix.bio-fort > .md > figure { height: auto } .ab .mix.bio-fort > .md > figure > .cadre { height: auto; aspect-ratio: 16 / 9 } }
+/* audit du 10/12 */
+.ab picture, .affiche picture { display: contents }
+.ab .cadre.film { position: relative } .vid-pause { position: absolute; left: 10px; bottom: 10px; z-index: 2; font: inherit; font-size: 12px; color: var(--blanc); background: rgba(0, 0, 0, .72); border: 0; padding: 7px 12px; min-height: 28px; cursor: pointer }
+.vid-pause:hover, .vid-pause:focus-visible { background: var(--c4) } .vid-pause:focus-visible { outline: 2px solid var(--blanc); outline-offset: -4px }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--c4); outline-offset: 3px }
+.tuiles .tu:focus-visible { outline: 2px solid var(--encre); outline-offset: 6px }
+.lv-nav a:focus-visible, .lc .ext:focus-visible { outline: 2px solid var(--c4); outline-offset: 3px }
+@media (max-width: 860px) { .ab .ab-rang.mix.bio-fort { grid-template-columns: minmax(0, 1fr); min-height: 0 } .emb.ig { aspect-ratio: auto; height: 800px; max-height: none } }
 /* l'image d'abord (20/11) : elle remplit le premier écran ; les mots viennent en descendant */
 .ecran1 { height: calc(100svh - 44px); margin: 0 0 12vh }
 .ecran1 .photo { height: 100%; margin: 0 }
@@ -225,15 +233,15 @@ main.acc:not(.cl) .ouv { display: block; padding-block: 0 14vh }
 @font-face { font-family: "DejaVu Pd"; font-weight: 400; src: url("medias/DejaVuSansMono.ttf") format("truetype"); font-display: swap }
 @font-face { font-family: "DejaVu Pd"; font-weight: 700; src: url("medias/DejaVuSansMono-Bold.ttf") format("truetype"); font-display: swap }
 .affiche .vue svg { position: absolute; inset: 0; width: 100%; height: 100%; font-family: "DejaVu Pd", var(--texte); font-size: 26px }
-.affiche .vue path { stroke: #000; stroke-width: 2.4; fill: none } .affiche .vue circle { fill: var(--c4) }
-.affiche .vue .boite { fill: #fff; stroke: #000; stroke-width: 2.4 } .affiche .vue .port { fill: #000 } .affiche .vue text { fill: #000 }
+.affiche .vue path { stroke: var(--noir); stroke-width: 2.4; fill: none } .affiche .vue circle { fill: var(--c4) }
+.affiche .vue .boite { fill: var(--blanc); stroke: var(--noir); stroke-width: 2.4 } .affiche .vue .port { fill: var(--noir) } .affiche .vue text { fill: var(--noir) }
 .affiche .fiche span { display: flex; align-items: baseline; gap: 10px; padding: 3px 0; font-size: max(13px, 1.25cqw) }
 .affiche .fiche b { font-weight: 400 } .affiche .fiche i { flex: 1; border-bottom: 1px dotted var(--doux); transform: translateY(-4px) }
 .affiche .fiche em { font-style: normal; color: var(--doux) }
 .affiche .envoi { display: flex; flex-direction: column; align-items: flex-end; justify-content: space-between; gap: 16px }
-.affiche .message { border: 2px solid #000; padding: .5em 1.9em .5em .7em; font-size: max(17px, 2.1cqw);
-  clip-path: polygon(0 0, 100% 0, calc(100% - .7em) 25%, calc(100% - .7em) 75%, 100% 100%, 0 100%); background: #000; color: #fff }
-.affiche:hover .message, .affiche:focus-visible .message { background: var(--c4); border-color: var(--c4); color: #000 }
+.affiche .message { border: 2px solid var(--noir); padding: .5em 1.9em .5em .7em; font-size: max(17px, 2.1cqw);
+  clip-path: polygon(0 0, 100% 0, calc(100% - .7em) 25%, calc(100% - .7em) 75%, 100% 100%, 0 100%); background: var(--noir); color: var(--blanc) }
+.affiche:hover .message, .affiche:focus-visible .message { background: var(--c4); border-color: var(--c4); color: var(--noir) }
 .affiche .num { font-size: 7cqw; line-height: .8; letter-spacing: -.07em }
 @media (max-width: 700px) {
   .affiche { grid-template-columns: minmax(0, 1fr); gap: 20px }

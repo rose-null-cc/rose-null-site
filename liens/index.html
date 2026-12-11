@@ -9,31 +9,34 @@
 <link rel="icon" href="../favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="../icone-32.png"><link rel="apple-touch-icon" href="../icone-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,600;1,400&display=swap">
-<link rel="stylesheet" href="../site.css?v=b62fde4a">
+<link rel="stylesheet" href="../site.css?v=10825389">
 </head>
 <body>
 <header class="haut"><nav aria-label="Pages"><a href="../">rose.null</a><a href="../liens/" aria-current="page">Liens</a><a href="../sons/">Sons</a><a href="../manuel/">Manuel</a></nav></header>
 <style>
+/* la barre est aussi posée dans le manuel et la page update, qui n'ont pas les jetons du site : elle porte les siens */
+.barre-son { --noir: #000; --doux: #6f6f6f; --c4: #ff5b1f; --gris-barre: #707070; --gris-eq: #c4c4c4; --filet: #e2e2e2 }
+.haut-page { --noir: #000; --blanc: #fff }
 .barre-son { position: fixed; z-index: 30; left: 0; right: 0; bottom: 0; background: rgba(255,255,255,.94); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
-  font-family: "IBM Plex Mono", ui-monospace, Consolas, monospace; font-size: 12px; color: #707070; box-shadow: 0 -1px 0 #e2e2e2;
+  font-family: "IBM Plex Mono", ui-monospace, Consolas, monospace; font-size: 12px; color: var(--gris-barre); box-shadow: 0 -1px 0 var(--filet);
   padding: 9px max(16px, env(safe-area-inset-right, 0px)) calc(9px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)) }
-.barre-son .fil { position: absolute; left: 0; top: -1px; height: 1px; width: 0; background: #ff5b1f; transition: width .25s linear }
+.barre-son .fil { position: absolute; left: 0; top: -1px; height: 1px; width: 0; background: var(--c4); transition: width .25s linear }
 .barre-son .in { max-width: 1320px; margin: 0 auto; display: flex; gap: 14px; align-items: center }
-.barre-son .maison { color: #000; text-decoration: none; letter-spacing: -.02em }
+.barre-son .maison { color: var(--noir); text-decoration: none; letter-spacing: -.02em }
 .barre-son .maison:hover, .barre-son .maison:focus-visible { text-decoration: underline; text-underline-offset: 2px; outline: none }
 .barre-son .lect { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 0; justify-content: flex-end }
 .barre-son .eq { display: inline-flex; gap: 2px; align-items: flex-end; height: 10px; width: 12px; flex: none }
-.barre-son .eq i { display: block; width: 2px; height: 3px; background: #c4c4c4 }
-.barre-son.joue .eq i { background: #000; animation: eq 0.9s ease-in-out infinite alternate }
+.barre-son .eq i { display: block; width: 2px; height: 3px; background: var(--gris-eq) }
+.barre-son.joue .eq i { background: var(--noir); animation: eq 0.9s ease-in-out infinite alternate }
 .barre-son.joue .eq i:nth-child(2) { animation-duration: .7s } .barre-son.joue .eq i:nth-child(3) { animation-duration: 1.1s }
 @keyframes eq { 0% { height: 2px } 100% { height: 10px } }
-.barre-son .t { color: #000; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.barre-son .t { color: var(--noir); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
 .barre-son .h { font-variant-numeric: tabular-nums; flex: none }
 .barre-son .cmd { display: inline-flex; gap: 4px; flex: none }
-.barre-son button { width: 26px; height: 22px; display: inline-grid; place-items: center; background: none; border: 0; padding: 0; color: #9a9a9a; cursor: pointer }
+.barre-son button { width: 26px; height: 22px; display: inline-grid; place-items: center; background: none; border: 0; padding: 0; color: var(--doux); cursor: pointer }
 .barre-son button svg { width: 12px; height: 12px; fill: currentColor }
-.barre-son button:hover, .barre-son button.on { color: #000 }
-.barre-son button:focus-visible { outline: 1px solid #000 }
+.barre-son button:hover, .barre-son button.on { color: var(--noir) }
+.barre-son button:focus-visible { outline: 1px solid var(--noir) }
 body { padding-bottom: calc(44px + env(safe-area-inset-bottom, 0px)) !important }
 .ecran1 { height: calc(100svh - 44px - 40px - env(safe-area-inset-bottom, 0px)) !important }
 @media (max-width: 520px) { .barre-son .h { display: none } }
@@ -76,10 +79,10 @@ body { padding-bottom: calc(44px + env(safe-area-inset-bottom, 0px)) !important 
   window.addEventListener('pagehide', function () { try { sessionStorage.setItem('rn-son-pos', JSON.stringify({ i: i, t: a.currentTime })); } catch (e) {} });
 })();</script><style>
 .haut-page { position: fixed; z-index: 29; right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(46px + env(safe-area-inset-bottom, 0px)); font: inherit; font-size: 12px;
-  background: #fff; color: #000; border: 1px solid #000; padding: 6px 10px; cursor: pointer; opacity: 0; visibility: hidden; transform: translateY(8px);
+  background: var(--blanc); color: var(--noir); border: 1px solid var(--noir); padding: 6px 10px; cursor: pointer; opacity: 0; visibility: hidden; transform: translateY(8px);
   transition: opacity .25s ease, transform .25s ease, visibility .25s }
 .haut-page.on { opacity: 1; visibility: visible; transform: none }
-.haut-page:hover, .haut-page:focus-visible { background: #000; color: #fff; outline: none }
+.haut-page:hover, .haut-page:focus-visible { background: var(--noir); color: var(--blanc); outline: none }
 @media (prefers-reduced-motion: reduce) { .haut-page { transition: none } }
 </style><button type="button" class="haut-page" aria-label="Remonter en haut de la page" title="Remonter en haut de la page">↑ haut</button>
 <script>(function () { var b = document.querySelector('.haut-page'); if (!b) return;
