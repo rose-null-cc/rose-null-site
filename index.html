@@ -5,11 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>rose.null</title>
 <meta name="description" content="rose.null : Louis Rose, musique et instrument en Pure Data.">
+<meta property="og:type" content="website"><meta property="og:locale" content="fr_FR"><meta property="og:site_name" content="rose.null"><meta property="og:title" content="rose.null">
+<meta property="og:description" content="rose.null : Louis Rose, musique et instrument en Pure Data."><meta property="og:image" content="https://rose-null-cc.github.io/rose-null-site/medias/affiche-boitier.jpg">
+<meta property="og:image:width" content="1600"><meta property="og:image:height" content="860"><meta property="og:image:alt" content="Rendu 3D du boîtier rose.null, écrans allumés"><meta name="twitter:card" content="summary_large_image">
 <meta name="robots" content="noai, noimageai">
 <link rel="icon" href="./favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="./icone-32.png"><link rel="apple-touch-icon" href="./icone-180.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,600;1,400&display=swap">
-<link rel="stylesheet" href="site.css?v=10825389">
+<link rel="preload" href="./medias/ibm-plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css?v=aca74c3f">
 </head>
 <body>
 <header class="haut"><nav aria-label="Pages"><a href="./" aria-current="page">rose.null</a><a href="./liens/">Liens</a><a href="./sons/">Sons</a><a href="./manuel/">Manuel</a></nav></header>
@@ -19,10 +21,10 @@
 .haut-page { --noir: #000; --blanc: #fff }
 .barre-son { position: fixed; z-index: 30; left: 0; right: 0; bottom: 0; background: rgba(255,255,255,.94); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
   font-family: "IBM Plex Mono", ui-monospace, Consolas, monospace; font-size: 12px; color: var(--gris-barre); box-shadow: 0 -1px 0 var(--filet);
-  padding: 9px max(16px, env(safe-area-inset-right, 0px)) calc(9px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)) }
+  padding: 4px max(16px, env(safe-area-inset-right, 0px)) calc(4px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)) }
 .barre-son .fil { position: absolute; left: 0; top: -1px; height: 1px; width: 0; background: var(--c4); transition: width .25s linear }
 .barre-son .in { max-width: 1320px; margin: 0 auto; display: flex; gap: 14px; align-items: center }
-.barre-son .maison { color: var(--noir); text-decoration: none; letter-spacing: -.02em }
+.barre-son .maison { color: var(--noir); text-decoration: none; letter-spacing: -.02em; display: inline-flex; align-items: center; min-height: 32px }
 .barre-son .maison:hover, .barre-son .maison:focus-visible { text-decoration: underline; text-underline-offset: 2px; outline: none }
 .barre-son .lect { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 0; justify-content: flex-end }
 .barre-son .eq { display: inline-flex; gap: 2px; align-items: flex-end; height: 10px; width: 12px; flex: none }
@@ -33,7 +35,7 @@
 .barre-son .t { color: var(--noir); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
 .barre-son .h { font-variant-numeric: tabular-nums; flex: none }
 .barre-son .cmd { display: inline-flex; gap: 4px; flex: none }
-.barre-son button { width: 26px; height: 22px; display: inline-grid; place-items: center; background: none; border: 0; padding: 0; color: var(--doux); cursor: pointer }
+.barre-son button { width: 32px; height: 32px; display: inline-grid; place-items: center; background: none; border: 0; padding: 0; color: var(--doux); cursor: pointer }
 .barre-son button svg { width: 12px; height: 12px; fill: currentColor }
 .barre-son button:hover, .barre-son button.on { color: var(--noir) }
 .barre-son button:focus-visible { outline: 1px solid var(--noir) }
@@ -81,10 +83,11 @@ body { padding-bottom: calc(44px + env(safe-area-inset-bottom, 0px)) !important 
 .haut-page { position: fixed; z-index: 29; right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(46px + env(safe-area-inset-bottom, 0px)); font: inherit; font-size: 12px;
   background: var(--blanc); color: var(--noir); border: 1px solid var(--noir); padding: 6px 10px; cursor: pointer; opacity: 0; visibility: hidden; transform: translateY(8px);
   transition: opacity .25s ease, transform .25s ease, visibility .25s }
-.haut-page.on { opacity: 1; visibility: visible; transform: none }
+.ouv .titre h1 { margin: 0; font: inherit }
+.haut-page { display: inline-flex; align-items: center; gap: 6px } .haut-page.on { opacity: 1; visibility: visible; transform: none }
 .haut-page:hover, .haut-page:focus-visible { background: var(--noir); color: var(--blanc); outline: none }
 @media (prefers-reduced-motion: reduce) { .haut-page { transition: none } }
-</style><button type="button" class="haut-page" aria-label="Remonter en haut de la page" title="Remonter en haut de la page">↑ haut</button>
+</style><button type="button" class="haut-page" aria-label="Remonter en haut de la page" title="Remonter en haut de la page"><svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M6 10V2M2.5 5.5 6 2l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>haut</button>
 <script>(function () { var b = document.querySelector('.haut-page'); if (!b) return;
   function maj() { b.classList.toggle('on', (window.pageYOffset || document.documentElement.scrollTop) > innerHeight * .9); }
   addEventListener('scroll', maj, { passive: true }); maj();

@@ -1,5 +1,5 @@
-/* rose.null — site. Papier blanc, une seule famille façon code (mono) en petit corps : DejaVu Sans Mono (celle de Pure Data) pour la bio, l'affiche et les patchs,
-   la police mono du système ailleurs ; le nom en grandes capitales sur la première image ; ensuite des images de tailles différentes, avec beaucoup de blanc. */
+/* rose.null — site. Papier blanc, une seule famille façon code (mono) en petit corps : IBM Plex Mono (Google Fonts) presque partout, DejaVu Sans Mono (celle de Pure Data)
+   pour la bio, l'affiche et les patchs ; le nom en grandes capitales sur la première image ; ensuite des images de tailles différentes, avec beaucoup de blanc. */
 :root { --bg: #ffffff; --encre: #000000; --doux: #6f6f6f; --c4: #ff5b1f; --blanc: #fff; --noir: #000; --grille: #d9d9d9; --cadre: #ececec; --fond-emb: #0b0b0d;
   --gris-barre: #707070; --gris-clair: #9a9a9a; --gris-eq: #c4c4c4; --filet: #e2e2e2;
   --texte: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
@@ -11,7 +11,8 @@ body { margin: 0; background: var(--bg); color: var(--encre); font-family: var(-
 body { background-image: radial-gradient(var(--grille) 1px, transparent 1px); background-size: 24px 24px; background-position: -1px -1px }
 a { color: inherit; text-decoration: none }
 a:hover, a:focus-visible { text-decoration: underline; text-underline-offset: 2px; outline: none }
-.haut { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); text-align: center; padding-block: 9px }
+.haut { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); text-align: center; padding-block: 3px }
+.haut nav a { display: inline-flex; align-items: center; min-height: 32px; padding-inline: 4px; margin-inline: -4px }   /* zones tactiles d'au moins 24 px (audit 10/12) */
 body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg) }
 .haut nav { display: inline-flex; gap: 6px 10px; flex-wrap: wrap; justify-content: center }
 .haut nav a[aria-current] { text-decoration: underline; text-underline-offset: 2px }
@@ -19,7 +20,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .son.joue { color: var(--encre) } .son:focus-visible { outline: 1px solid var(--encre); outline-offset: 2px }
 .son .t { max-width: 22ch; display: inline-block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; vertical-align: bottom }
 main { max-width: 1320px; margin: 0 auto }
-.majuscules { font-weight: 600; text-transform: uppercase }
+.majuscules { font-weight: 600 }
 /* ouverture : la première image au centre, le nom posé dessus */
 .ouverture { position: relative; min-height: calc(100svh - 40px); display: grid; place-items: center; margin: 0 }
 .ouverture figure { margin: 0; width: min(46vw, 560px); line-height: 0 }
@@ -27,12 +28,12 @@ main { max-width: 1320px; margin: 0 auto }
 .cache { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
 .ouverture h1 img.titre { width: min(80vw, 900px); height: auto; display: inline-block }
 .ouverture h1 { position: absolute; inset: 50% 0 auto; transform: translateY(-50%); margin: 0; text-align: center; pointer-events: none;
-  font-family: var(--texte); font-weight: 400; font-size: clamp(36px, 8vw, 116px); line-height: 1; letter-spacing: -.02em; text-transform: uppercase }
+  font-family: var(--texte); font-weight: 400; font-size: clamp(36px, 8vw, 116px); line-height: 1; letter-spacing: -.02em }
 /* actualités · bio · liens : trois blocs centrés, petits */
 .bandeau { display: flex; justify-content: center; gap: 40px clamp(32px, 8vw, 120px); flex-wrap: wrap; text-align: center; padding-block: 56px 72px }
 .bandeau .col { width: min(100%, 260px) }
 .bandeau .bio { width: min(100%, 360px) }
-.bandeau h2 { margin: 0 0 12px; font-size: 13px; font-weight: 600; text-transform: uppercase }
+.bandeau h2 { margin: 0 0 12px; font-size: 13px; font-weight: 600 }
 .bandeau ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px }
 .bandeau .d { display: block; font-style: italic; color: var(--doux) }
 .bandeau .bio p { margin: 0 0 10px }
@@ -73,7 +74,7 @@ main { max-width: 1320px; margin: 0 auto }
   .p1, .p2, .p3, .p4 { grid-column: 2 / span 10; margin-top: 0 !important }
   .p2, .p4 { grid-column: 4 / span 9 } .p3 { grid-column: 1 / span 8 } }
 /* 20/11 : même langage que le manuel — menu en une ligne (non fixé), mots géants, lignes à points de conduite, images posées */
-.haut { position: static; text-align: left; padding-block: 10px; max-width: 1320px; margin: 0 auto }
+.haut { position: static; text-align: left; padding-block: 4px; max-width: 1320px; margin: 0 auto }
 .haut nav { display: flex; width: 100%; gap: 6px 16px; justify-content: flex-start; color: var(--doux) }
 .haut nav a:first-child { margin-right: auto; color: var(--encre) }
 .haut nav a[aria-current] { color: var(--encre) }
@@ -139,7 +140,7 @@ main.acc:not(.cl) .pose img { width: auto; max-width: 100%; max-height: 72vh }  
 .lv-tete { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 4vh }
 .lv-tete h2 { margin: 0; font-weight: 400; font-size: clamp(48px, 9vw, 130px); line-height: .85; letter-spacing: -.07em }
 .lv-tete p { margin: 0; color: var(--doux); font-size: 12px }
-.lv-nav { display: flex; gap: 22px; flex-wrap: wrap; padding: 3vh 0 4vh; font-size: 13px } .lv-nav a { color: var(--doux) } .lv-nav a:hover, .lv-nav a:focus-visible { color: var(--encre); outline: none }
+.lv-nav { display: flex; gap: 22px; flex-wrap: wrap; padding: calc(3vh - 4px) 0 calc(4vh - 4px); font-size: 13px } .lv-nav a { color: var(--doux); display: inline-flex; align-items: center; min-height: 32px } .lv-nav a:hover, .lv-nav a:focus-visible { color: var(--encre); outline: none }
 .lv-grille { display: grid; gap: clamp(14px, 2vw, 28px) }
 .lv-grille.ig3 { grid-template-columns: repeat(3, minmax(0, 1fr)) }
 .lv-grille.sp3 { grid-template-columns: repeat(3, minmax(0, 1fr)) }
@@ -148,7 +149,7 @@ main.acc:not(.cl) .pose img { width: auto; max-width: 100%; max-height: 72vh }  
 .lv-grille.yt .lc.grand { grid-column: span 8; grid-row: span 2 } .lv-grille.yt .lc:nth-child(2), .lv-grille.yt .lc:nth-child(3) { grid-column: span 4 }
 .lc { margin: 0; display: grid; gap: 8px; align-content: start }
 .lc figcaption { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; align-items: baseline; font-size: 13px }
-.lc .t { color: var(--encre); overflow-wrap: anywhere; min-width: 0 } .lc .s { grid-column: 1; color: var(--doux); font-size: 12px } .lc .ext { grid-column: 2; grid-row: 1 / span 2; color: var(--doux); font-size: 12px; white-space: nowrap }
+.lc .t { color: var(--encre); overflow-wrap: anywhere; min-width: 0 } .lc .s { grid-column: 1; color: var(--doux); font-size: 12px } .lc .ext { grid-column: 2; grid-row: 1 / span 2; color: var(--doux); font-size: 12px; white-space: nowrap; display: inline-flex; align-items: center; min-height: 32px }
 .lc .ext:hover, .lc .ext:focus-visible { color: var(--c4); outline: none }
 .emb { position: relative; aspect-ratio: var(--r, 16 / 9); background: var(--fond-emb); overflow: hidden }
 .emb iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: var(--blanc) }
@@ -156,7 +157,7 @@ main.acc:not(.cl) .pose img { width: auto; max-width: 100%; max-height: 72vh }  
 .emb-go img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .7s cubic-bezier(.2, .7, .2, 1), opacity .3s }
 .emb-go:hover img { transform: scale(1.04) } .emb-go:focus-visible { outline: 2px solid var(--c4); outline-offset: -4px }
 .emb-titre { position: absolute; left: 14px; right: 14px; top: 14px; color: var(--blanc); font-size: 13px; line-height: 1.35; text-align: left; overflow-wrap: anywhere }
-.emb .play { position: relative; z-index: 1; font-size: 13px; letter-spacing: .08em; background: rgba(0, 0, 0, .72); padding: 8px 14px; transition: background .2s }
+.emb .play { position: relative; z-index: 1; font-size: 13px; background: rgba(0, 0, 0, .72); padding: 8px 14px; transition: background .2s }
 .emb-go:hover .play, .emb-go:focus-visible .play { background: var(--c4) }
 .emb.ig { background: var(--fond-emb) } .emb.ig .emb-go { grid-template-rows: 1fr auto auto 1fr; justify-items: center; gap: 10px }
 .emb.ig .ig-g { grid-row: 2; display: block; width: 64px } .emb.ig .ig-g svg { width: 100%; height: auto; fill: var(--blanc); stroke: none }
@@ -230,6 +231,11 @@ main.acc:not(.cl) .ouv { display: block; padding-block: 0 14vh }
 .affiche .vue { grid-column: 1 / -1; position: relative; line-height: 0 }
 .affiche .vue img { width: 100%; height: auto; display: block }
 /* annotations dans la police de Pure Data (Louis, 05/12), servie par le site */
+/* IBM Plex Mono (licence OFL, medias/IBMPlex-LICENSE.txt), servie par le site : plus de requête vers Google (audit du 11/12) */
+@font-face { font-family: "IBM Plex Mono"; font-style: normal; font-weight: 400; src: url("medias/ibm-plex-mono-400.woff2") format("woff2"); font-display: swap }
+@font-face { font-family: "IBM Plex Mono"; font-style: normal; font-weight: 500; src: url("medias/ibm-plex-mono-500.woff2") format("woff2"); font-display: swap }
+@font-face { font-family: "IBM Plex Mono"; font-style: normal; font-weight: 600; src: url("medias/ibm-plex-mono-600.woff2") format("woff2"); font-display: swap }
+@font-face { font-family: "IBM Plex Mono"; font-style: italic; font-weight: 400; src: url("medias/ibm-plex-mono-400-italic.woff2") format("woff2"); font-display: swap }
 @font-face { font-family: "DejaVu Pd"; font-weight: 400; src: url("medias/DejaVuSansMono.ttf") format("truetype"); font-display: swap }
 @font-face { font-family: "DejaVu Pd"; font-weight: 700; src: url("medias/DejaVuSansMono-Bold.ttf") format("truetype"); font-display: swap }
 .affiche .vue svg { position: absolute; inset: 0; width: 100%; height: 100%; font-family: "DejaVu Pd", var(--texte); font-size: 26px }
