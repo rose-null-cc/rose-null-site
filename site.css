@@ -225,7 +225,7 @@ main.acc:not(.cl) .ouv { display: block; padding-block: 0 14vh }
 .acc > #bio:first-of-type, .acc #bio { border-top: 0 } .acc #bio { margin-bottom: 40px }
 /* affiche (05/12) : un patch Pd posé sur le rendu ; toutes les cotes suivent la largeur (cqw) */
 .affiche { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: 2.4cqw 5cqw; margin: 0 0 12vh; container-type: inline-size }
-.affiche:hover, .affiche:focus-visible { text-decoration: none }
+.affiche a:hover, .affiche a:focus-visible { text-decoration: none }
 .affiche > span { display: block }
 .affiche .nom { grid-column: 1 / -1; font-size: 18.4cqw; line-height: .8; letter-spacing: -.075em; margin-left: -.06em; white-space: nowrap }
 .affiche .vue { grid-column: 1 / -1; position: relative; line-height: 0 }
@@ -238,18 +238,22 @@ main.acc:not(.cl) .ouv { display: block; padding-block: 0 14vh }
 @font-face { font-family: "IBM Plex Mono"; font-style: italic; font-weight: 400; src: url("medias/ibm-plex-mono-400-italic.woff2") format("woff2"); font-display: swap }
 @font-face { font-family: "DejaVu Pd"; font-weight: 400; src: url("medias/DejaVuSansMono.ttf") format("truetype"); font-display: swap }
 @font-face { font-family: "DejaVu Pd"; font-weight: 700; src: url("medias/DejaVuSansMono-Bold.ttf") format("truetype"); font-display: swap }
-.affiche .vue svg { position: absolute; inset: 0; width: 100%; height: 100%; font-family: "DejaVu Pd", var(--texte); font-size: 26px }
+.affiche .vue > a { display: block } .affiche .vue svg { pointer-events: none; position: absolute; inset: 0; width: 100%; height: 100%; font-family: "DejaVu Pd", var(--texte); font-size: 26px }
 .affiche .vue path { stroke: var(--noir); stroke-width: 2.4; fill: none } .affiche .vue circle { fill: var(--c4) }
 .affiche .vue .boite { fill: var(--blanc); stroke: var(--noir); stroke-width: 2.4 } .affiche .vue .port { fill: var(--noir) } .affiche .vue text { fill: var(--noir) }
-.affiche .fiche span { display: flex; align-items: baseline; gap: 10px; padding: 3px 0; font-size: max(13px, 1.25cqw) }
+.affiche .vue svg a { pointer-events: auto; cursor: pointer }
+.affiche .vue svg a:hover path, .affiche .vue svg a:focus-visible path { stroke: var(--c4) }
+.affiche .vue svg a:hover .boite, .affiche .vue svg a:focus-visible .boite { fill: var(--c4) }
+.affiche .fiche a:hover b, .affiche .fiche a:hover em, .affiche .fiche a:focus-visible b { color: var(--c4) }
+.affiche .fiche a { display: flex; align-items: baseline; gap: 10px; padding: 3px 0; font-size: max(13px, 1.25cqw) }
 .affiche .fiche b { font-weight: 400 } .affiche .fiche i { flex: 1; border-bottom: 1px dotted var(--doux); transform: translateY(-4px) }
 .affiche .fiche em { font-style: normal; color: var(--doux) }
 .affiche .envoi { display: flex; flex-direction: column; align-items: flex-end; justify-content: space-between; gap: 16px }
 .affiche .message { border: 2px solid var(--noir); padding: .5em 1.9em .5em .7em; font-size: max(17px, 2.1cqw);
   clip-path: polygon(0 0, 100% 0, calc(100% - .7em) 25%, calc(100% - .7em) 75%, 100% 100%, 0 100%); background: var(--noir); color: var(--blanc) }
-.affiche:hover .message, .affiche:focus-visible .message { background: var(--c4); border-color: var(--c4); color: var(--noir) }
-.affiche .num { font-size: 7cqw; line-height: .8; letter-spacing: -.07em }
+.affiche .message:hover, .affiche .message:focus-visible { background: var(--c4); border-color: var(--c4); color: var(--noir) }
+.affiche .num { color: inherit; font-size: 7cqw; line-height: .8; letter-spacing: -.07em }
 @media (max-width: 700px) {
   .affiche { grid-template-columns: minmax(0, 1fr); gap: 20px }
-  .affiche .vue svg { display: none }
+  .affiche .vue svg { display: none } .affiche .fiche a { padding: 11px 0 }
   .affiche .envoi { flex-direction: row-reverse; align-items: center } .affiche .num { font-size: 12cqw } }
