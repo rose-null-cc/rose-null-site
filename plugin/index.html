@@ -100,109 +100,82 @@ body { padding-bottom: calc(44px + env(safe-area-inset-bottom, 0px)) !important 
   document.addEventListener('contextmenu', function (e) { if (media(e)) e.preventDefault(); });
   document.addEventListener('dragstart', function (e) { if (media(e)) e.preventDefault(); });
 })();</script>
-<main class="acc pd plug"><header class="tete-pd"><h1>plugin</h1></header><section aria-label="Sons"><div class="son"><button type="button" class="bo msg" data-f="../medias/plugin/aurore.mp3" aria-label="Lire Aurore">play</button><button type="button" class="bo msg" aria-label="Arrêter Aurore">stop</button><span class="nom">Aurore</span></div><div class="son"><button type="button" class="bo msg" data-f="../medias/plugin/fil.mp3" aria-label="Lire Fil">play</button><button type="button" class="bo msg" aria-label="Arrêter Fil">stop</button><span class="nom">Fil</span></div><div class="son"><button type="button" class="bo msg" data-f="../medias/plugin/trautonium.mp3" aria-label="Lire Trautonium">play</button><button type="button" class="bo msg" aria-label="Arrêter Trautonium">stop</button><span class="nom">Trautonium</span></div></section><style>
-.pd .clv { max-width: 640px; margin: 24px 0 8px }
-.pd .clv .choix { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-bottom: 8px }
-.pd .clv .vr { min-height: 32px; font: inherit; font-size: 14px }
-.pd .clv .vr i { margin-top: 0 }
-.pd .clv .tch { position: relative; display: flex; height: 168px; border: 1px solid #000; background: #fff; touch-action: none;
-  -webkit-user-select: none; user-select: none; -webkit-touch-callout: none }
-.pd .clv .tch button { padding: 0; margin: 0; border: 0; border-radius: 0; cursor: pointer; -webkit-tap-highlight-color: transparent }
-.pd .clv .bl { flex: 1; min-width: 0; background: #fff }
-.pd .clv .bl + .bl, .pd .clv .no + .bl { border-left: 1px solid #000 }
-.pd .clv .no { position: absolute; top: 0; z-index: 1; width: 6.4%; height: 60%; background: #000 }
-.pd .clv .tch button:focus-visible { outline: 2px solid #ff5b1f; outline-offset: -4px }
-@media (hover: hover) { .pd .clv .tch button:hover { background: #ff5b1f } }
-.pd .clv .tch button.on { background: #ff5b1f }
-</style><div class="clv"><div class="choix" data-son role="radiogroup" aria-label="Moteur"><button type="button" class="vr" role="radio" aria-checked="true" tabindex="0"><i></i><span class="com">Aurore</span></button><button type="button" class="vr" role="radio" aria-checked="false" tabindex="-1"><i></i><span class="com">Fil</span></button><button type="button" class="vr" role="radio" aria-checked="false" tabindex="-1"><i></i><span class="com">Trautonium</span></button></div><div class="tch" role="group" aria-label="Clavier"><button type="button" class="bl" data-n="48" aria-label="do 3"></button><button type="button" class="no" data-n="49" aria-label="do dièse 3" style="left:6.8%"></button><button type="button" class="bl" data-n="50" aria-label="ré 3"></button><button type="button" class="no" data-n="51" aria-label="ré dièse 3" style="left:16.8%"></button><button type="button" class="bl" data-n="52" aria-label="mi 3"></button><button type="button" class="bl" data-n="53" aria-label="fa 3"></button><button type="button" class="no" data-n="54" aria-label="fa dièse 3" style="left:36.8%"></button><button type="button" class="bl" data-n="55" aria-label="sol 3"></button><button type="button" class="no" data-n="56" aria-label="sol dièse 3" style="left:46.8%"></button><button type="button" class="bl" data-n="57" aria-label="la 3"></button><button type="button" class="no" data-n="58" aria-label="la dièse 3" style="left:56.8%"></button><button type="button" class="bl" data-n="59" aria-label="si 3"></button><button type="button" class="bl" data-n="60" aria-label="do 4"></button><button type="button" class="no" data-n="61" aria-label="do dièse 4" style="left:76.8%"></button><button type="button" class="bl" data-n="62" aria-label="ré 4"></button><button type="button" class="no" data-n="63" aria-label="ré dièse 4" style="left:86.8%"></button><button type="button" class="bl" data-n="64" aria-label="mi 4"></button></div></div><script>(function () {
-  var Z = document.querySelector('.clv'), T = Z.querySelector('.tch'), R = Z.querySelectorAll('[role=radio]'), AC = window.AudioContext || window.webkitAudioContext;
+<main class="acc pd plug"><header class="tete-pd"><h1>plugin</h1></header><section aria-label="Sons"><div class="son"><button type="button" class="bo msg" data-f="../medias/plugin/aurore.mp3" aria-label="Lire Aurore">play</button><button type="button" class="bo msg" aria-label="Arrêter Aurore">stop</button><span class="nom">Aurore</span></div><div class="son"><button type="button" class="bo msg" data-f="../medias/plugin/souvenir.mp3" aria-label="Lire Souvenir">play</button><button type="button" class="bo msg" aria-label="Arrêter Souvenir">stop</button><span class="nom">Souvenir</span></div><div class="son"><button type="button" class="bo msg" data-f="../medias/plugin/trautonium.mp3" aria-label="Lire Trautonium">play</button><button type="button" class="bo msg" aria-label="Arrêter Trautonium">stop</button><span class="nom">Trautonium</span></div></section><style>
+.pd.plug section.jeu, .jeu { max-width: 720px; margin: 24px 0 8px }
+.jeu .rang { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 12px }
+.jeu button { font: inherit; min-height: 44px; padding: 0 18px; border: 1px solid #d2d2d7; border-radius: 980px; background: rgba(255,255,255,.7); color: #1d1d1f; cursor: pointer }
+.jeu button[aria-pressed=true] { background: #ff5b1f; border-color: #ff5b1f }
+.jeu .pads { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none }
+.jeu .pads button { display: block; width: 100%; height: 108px; padding: 10px; border-radius: 18px; background: #1d1d1f; border-color: #1d1d1f; -webkit-tap-highlight-color: transparent }
+.jeu .pads svg { display: block; width: 100%; height: 100%; pointer-events: none }
+.jeu .pads path { fill: none; stroke: #f5f5f7; stroke-width: 1; vector-effect: non-scaling-stroke }
+.jeu .pads button.on { background: #ff5b1f; border-color: #ff5b1f } .jeu .pads button.on path { stroke: #1d1d1f }
+.jeu label { display: inline-flex; align-items: center; gap: 10px; margin-left: auto } .jeu input { width: 180px; height: 44px; accent-color: #ff5b1f }
+@media (max-width: 500px) { .jeu .pads button { height: 76px; padding: 6px; border-radius: 14px } .jeu label { margin-left: 0 } }
+</style><section class="jeu" aria-label="Jouer"><div class="rang" role="group" aria-label="Son"><button type="button" data-son="aurore" aria-pressed="true">Aurore</button><button type="button" data-son="souvenir" aria-pressed="false">Souvenir</button><button type="button" data-son="trautonium" aria-pressed="false">Trautonium</button></div><div class="pads"><button type="button" aria-label="Pad 1"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path/></svg></button><button type="button" aria-label="Pad 2"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path/></svg></button><button type="button" aria-label="Pad 3"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path/></svg></button><button type="button" aria-label="Pad 4"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path/></svg></button><button type="button" aria-label="Pad 5"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path/></svg></button><button type="button" aria-label="Pad 6"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path/></svg></button><button type="button" aria-label="Pad 7"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path/></svg></button><button type="button" aria-label="Pad 8"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path/></svg></button></div><div class="rang" style="margin-top:12px"><button type="button" data-b aria-pressed="false">boucle</button><button type="button" data-e aria-pressed="false">envers</button><label>vitesse<input type="range" min="-12" max="12" step="1" value="0"></label></div></section><script>(function () {
+  var Z = document.querySelector('.jeu'), AC = window.AudioContext || window.webkitAudioContext;
   if (!AC) { Z.hidden = true; return; }
-  var ctx, sortie, m = 0, cache = {}, voix = {};
-  var CODES = ['KeyA', 'KeyW', 'KeyS', 'KeyE', 'KeyD', 'KeyF', 'KeyT', 'KeyG', 'KeyY', 'KeyH', 'KeyU', 'KeyJ', 'KeyK', 'KeyO', 'KeyL', 'KeyP', 'Semicolon'];
+  var ctx, son = 'aurore', cache = {}, voix = {}, boucle = false, envers = false, demi = 0, P = Z.querySelectorAll('.pads button');
   function reveil() {
-    if (!ctx) {
-      try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
-      ctx = new AC(); sortie = ctx.createDynamicsCompressor();
-      sortie.threshold.value = -3; sortie.knee.value = 0; sortie.ratio.value = 20; sortie.attack.value = .002; sortie.release.value = .2;
-      sortie.connect(ctx.destination);
-    }
+    if (!ctx) { try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {} ctx = new AC(); }
     if (ctx.state !== 'running') ctx.resume();
-  }
-  function son(k, n) {
-    var c = k + '-' + n;
-    if (!cache[c]) cache[c] = fetch('../medias/clavier/' + c + '.mp3').then(function (r) { if (!r.ok) throw 0; return r.arrayBuffer(); })
-      .then(function (a) { return new Promise(function (ok, non) { ctx.decodeAudioData(a, ok, non); }); })
-      .then(function (b) { var d = b.getChannelData(0), i = 0; while (i < d.length && Math.abs(d[i]) < .001) i++;    // le blanc ajouté par le MP3
-        return { b: b, d: Math.min(i, 3000) / b.sampleRate }; });
-    cache[c].catch(function () { delete cache[c]; });
-    return cache[c];
-  }
-  var charges = {};
-  function toutCharger(k) { if (charges[k]) return; charges[k] = 1; for (var n = 48; n <= 64; n++) son(k, n); }
-  function touche(n) { return T.querySelector('[data-n="' + n + '"]'); }
-  function allume() { var t = {}; for (var q in voix) if (!voix[q].fini) t[voix[q].n] = 1;
-    T.querySelectorAll('[data-n]').forEach(function (b) { b.classList.toggle('on', !!t[b.dataset.n]); }); }
-  function fin(v, vite) {
-    v.fini = true; if (!v.s) return;
-    var t = vite ? ctx.currentTime : Math.max(ctx.currentTime, v.t0 + .25), g = v.g.gain;
-    g.cancelScheduledValues(t); g.setTargetAtTime(0, t, vite ? .012 : .08); v.s.stop(t + (vite ? .1 : .6));
-  }
-  function lacher(q) { var v = voix[q]; if (!v) return; delete voix[q]; if (!v.fini) fin(v); allume(); }
-  function tout() { for (var q in voix) lacher(q); joues.forEach(function (v) { fin(v, true); }); joues = []; }
-  var joues = [], derniere;
-  function jouer(q, n) {
-    lacher(q); reveil();
     if (window.rnSon) window.rnSon.a.pause();
-    var demo = document.querySelector('.plug [data-f] + button'); if (demo) demo.click();
-    if (m === 2) { for (var p in voix) fin(voix[p], true); joues.forEach(function (w) { fin(w, true); }); joues = []; }    // le Trautonium est monophonique
-    var v = voix[q] = derniere = { n: n }, k = m, quand = Date.now();
-    allume();
-    son(k, n).then(function (x) {
-      if (k !== m || Date.now() - quand > 1500 || (k === 2 && v !== derniere)) return;
-      if (window.rnSon) window.rnSon.a.pause();
-      var s = ctx.createBufferSource(), g = ctx.createGain(), relachee = v.fini;
-      s.buffer = x.b; s.connect(g); g.connect(sortie); v.s = s; v.g = g; v.t0 = ctx.currentTime; s.start(0, x.d);
-      joues.push(v); s.onended = function () { joues = joues.filter(function (w) { return w !== v; }); if (!v.fini) { v.fini = true; allume(); } };
-      if (relachee) fin(v);
-    }).catch(function () {});
-    toutCharger(k);
   }
-  function choisir(k) { tout(); m = k; R.forEach(function (b, i) { b.setAttribute('aria-checked', String(i === k)); b.tabIndex = i === k ? 0 : -1; }); }
-  R.forEach(function (b, i) {
-    b.addEventListener('click', function () { choisir(i); reveil(); toutCharger(i); });
-    b.addEventListener('keydown', function (e) { var d = /Right|Down/.test(e.key) ? 1 : /Left|Up/.test(e.key) ? -1 : 0; if (!d) return;
-      e.preventDefault(); var k = (i + d + 3) % 3; R[k].focus(); R[k].click(); });
+  // huit tranches égales ; la copie à l'envers sert au bouton « envers »
+  function charge(n) {
+    if (!cache[n]) cache[n] = fetch('../medias/plugin/' + n + '.mp3').then(function (r) { if (!r.ok) throw 0; return r.arrayBuffer(); })
+      .then(function (a) { return new Promise(function (ok, non) { ctx.decodeAudioData(a, ok, non); }); })
+      .then(function (b) {
+        var r = ctx.createBuffer(b.numberOfChannels, b.length, b.sampleRate);
+        for (var c = 0; c < b.numberOfChannels; c++) { var s = b.getChannelData(c), d = r.getChannelData(c); for (var i = 0; i < s.length; i++) d[i] = s[s.length - 1 - i]; }
+        dessine(n, b); return { a: b, r: r };
+      });
+    cache[n].catch(function () { delete cache[n]; });
+    return cache[n];
+  }
+  function dessine(n, b) {
+    if (n !== son) return;
+    var d = b.getChannelData(0), L = d.length / 8, max = 0, col = [];
+    for (var k = 0; k < 8 * 40; k++) { var m = 0; for (var i = k * L / 40 | 0; i < (k + 1) * L / 40; i += 8) m = Math.max(m, Math.abs(d[i])); col.push(m); if (m > max) max = m; }
+    P.forEach(function (p, j) { var t = ''; for (var x = 0; x < 40; x++) { var h = Math.max(1, col[j * 40 + x] / max * 46); t += 'M' + (x * 2.5 + 1) + ' ' + (50 - h) + 'V' + (50 + h); }
+      p.querySelector('path').setAttribute('d', t); });
+  }
+  function eteint(i) { for (var q in voix) if (voix[q].i === i) return; P[i].classList.remove('on'); }
+  function lacher(q) { var v = voix[q]; if (!v) return; delete voix[q]; v.fini = true;
+    if (v.s && v.boucle) { var t = ctx.currentTime; v.g.gain.setTargetAtTime(0, t, .03); v.s.stop(t + .15); } eteint(v.i); }
+  function jouer(q, i) {
+    reveil(); lacher(q);
+    var v = voix[q] = { i: i, boucle: boucle }; P[i].classList.add('on');
+    charge(son).then(function (b) {
+      if (v.fini && v.boucle) return;
+      var buf = envers ? b.r : b.a, L = buf.duration / 8, d = (envers ? 7 - i : i) * L, s = ctx.createBufferSource(), g = ctx.createGain(), t = ctx.currentTime;
+      s.buffer = buf; s.playbackRate.value = Math.pow(2, demi / 12); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(1, t + .006);
+      s.connect(g).connect(ctx.destination); v.s = s; v.g = g;
+      if (v.boucle) { s.loop = true; s.loopStart = d; s.loopEnd = d + L; s.start(t, d); }
+      else { g.gain.setValueAtTime(1, t + L / s.playbackRate.value - .02); g.gain.linearRampToValueAtTime(0, t + L / s.playbackRate.value); s.start(t, d, L);
+        s.onended = function () { if (voix[q] === v) delete voix[q]; eteint(i); }; }
+    }).catch(function () { delete voix[q]; eteint(i); });
+  }
+  function tout() { Object.keys(voix).forEach(function (q) { var v = voix[q]; if (v.s) v.s.stop(); delete voix[q]; }); P.forEach(function (p) { p.classList.remove('on'); }); }
+  var tenus = {};
+  P.forEach(function (p, i) {
+    p.addEventListener('pointerdown', function (e) { if (p.hasPointerCapture(e.pointerId)) p.releasePointerCapture(e.pointerId); tenus[e.pointerId] = 1; jouer('p' + e.pointerId, i); });
+    p.addEventListener('pointerenter', function (e) { if (tenus[e.pointerId]) jouer('p' + e.pointerId, i); });
+    p.addEventListener('keydown', function (e) { if ((e.key === 'Enter' || e.key === ' ') && !e.repeat) { e.preventDefault(); jouer('f' + i, i); } });
+    p.addEventListener('keyup', function (e) { if (e.key === 'Enter' || e.key === ' ') lacher('f' + i); });
   });
-  function sous(e) { var x = document.elementFromPoint(e.clientX, e.clientY), b = x && x.closest('[data-n]'); return b && T.contains(b) ? +b.dataset.n : null; }
-  var doigts = {};
-  T.addEventListener('pointerdown', function (e) {
-    if (e.button) return;
-    var n = sous(e); if (n === null) return;
-    e.preventDefault(); try { T.setPointerCapture(e.pointerId); } catch (x) {}
-    doigts[e.pointerId] = n; jouer('p' + e.pointerId, n);
-  });
-  T.addEventListener('pointermove', function (e) {
-    if (!(e.pointerId in doigts)) return;
-    var n = sous(e); if (n === doigts[e.pointerId]) return;
-    doigts[e.pointerId] = n; if (n === null) lacher('p' + e.pointerId); else jouer('p' + e.pointerId, n);
-  });
-  ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(function (ev) { T.addEventListener(ev, function (e) {
-    if (ev === 'pointerup' && ctx && ctx.state !== 'running') ctx.resume();    // iOS ouvre le son au lever du doigt
-    if (e.pointerId in doigts) { delete doigts[e.pointerId]; lacher('p' + e.pointerId); } }); });
-  T.addEventListener('contextmenu', function (e) { e.preventDefault(); });
-  document.addEventListener('keydown', function (e) {
-    var b = e.target.closest && e.target.closest('.clv [data-n]');
-    if (e.ctrlKey || e.metaKey || e.altKey) return;
-    var i = CODES.indexOf(e.code);
-    if (b && (e.code === 'Space' || e.code === 'Enter')) { e.preventDefault(); if (!e.repeat) jouer(e.code, +b.dataset.n); return; }
-    if (i < 0) return;
-    e.preventDefault(); if (!e.repeat) jouer(e.code, 48 + i);
-  });
+  ['pointerup', 'pointercancel'].forEach(function (n) { document.addEventListener(n, function (e) { if (tenus[e.pointerId]) { delete tenus[e.pointerId]; lacher('p' + e.pointerId); } }); });
+  document.addEventListener('keydown', function (e) { var m = /^(Digit|Numpad)([1-8])$/.exec(e.code); if (m && !e.repeat && !e.metaKey && !e.ctrlKey && !e.altKey) jouer(e.code, m[2] - 1); });
   document.addEventListener('keyup', function (e) { lacher(e.code); });
-  window.addEventListener('blur', function () { doigts = {}; tout(); });
-  window.addEventListener('pagehide', tout);
-  document.querySelectorAll('.plug [data-f]').forEach(function (b) { b.addEventListener('click', tout); });
-  if (window.rnSon) window.rnSon.a.addEventListener('play', function () { if (!window.rnSon.a.paused) tout(); });
+  window.addEventListener('blur', tout);
+  Z.querySelectorAll('[data-son]').forEach(function (b) { b.addEventListener('click', function () { tout(); son = b.dataset.son;
+    Z.querySelectorAll('[data-son]').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); reveil(); charge(son).then(function (z) { dessine(b.dataset.son, z.a); }); }); });
+  Z.querySelector('[data-b]').addEventListener('click', function () { tout(); boucle = !boucle; this.setAttribute('aria-pressed', boucle); });
+  Z.querySelector('[data-e]').addEventListener('click', function () { tout(); envers = !envers; this.setAttribute('aria-pressed', envers); });
+  Z.querySelector('input').addEventListener('input', function () { demi = +this.value; for (var q in voix) if (voix[q].s) voix[q].s.playbackRate.value = Math.pow(2, demi / 12); });
+  // les formes d'onde apparaissent dès l'ouverture (le contexte reste endormi jusqu'au premier geste)
+  ctx = new AC(); charge(son);
+  if (window.rnSon) window.rnSon.a.addEventListener('play', tout);
 })();</script><img src="../medias/plugin/fenetre-aurore.webp" width="1760" height="872" alt=""><img src="../medias/plugin/fenetre-moteurs.webp" width="1760" height="872" alt=""></main>
 <style>
 /* page sons : une toile de patch Pure Data (boîtes objet, message, nombre, tableau, câbles fins et câbles signal épais) */
