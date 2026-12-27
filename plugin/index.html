@@ -13,6 +13,13 @@
 <link rel="preload" href="../medias/ibm-plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../site.css?v=392a6636">
 <link rel="canonical" href="https://rosenull.cc/plugin/">
+<style>@view-transition{navigation:auto}::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+@media(prefers-reduced-motion:reduce){@view-transition{navigation:none}}</style>
+<script>addEventListener('touchstart',function(){},{passive:true});/* iOS : sinon :active ne s'affiche pas */
+addEventListener('click',function(e){var c=e.target.closest&&e.target.closest('.ap a.carte');if(!c)return;var r=c.getBoundingClientRect();
+try{sessionStorage.setItem('rn-carte',[r.top,innerWidth-r.right,innerHeight-r.bottom,r.left].map(function(v){return Math.max(0,Math.round(v))+'px'}).join(' '))}catch(x){}});
+addEventListener('pagereveal',function(e){var c=null;try{c=sessionStorage.getItem('rn-carte');sessionStorage.removeItem('rn-carte')}catch(x){}
+if(c&&e.viewTransition)e.viewTransition.ready.then(function(){document.documentElement.animate({clipPath:['inset('+c+' round 24px)','inset(0px round 0px)']},{duration:450,easing:'cubic-bezier(.2,.8,.2,1)',pseudoElement:'::view-transition-new(root)'})})});</script>
 </head>
 <body>
 <a class="evite" href="#contenu">Aller au contenu</a>
@@ -302,7 +309,7 @@ body h1:not(pre):not(code),body h2:not(pre):not(code),body h3:not(pre):not(code)
 .ap .carte,.patch.maitre,.patch.son,.lc,.ap .chiffres{background:#fff!important;border:1px solid #000!important}
 .ap .carte:hover{transform:none;background:var(--c4)!important}.ap .carte:hover *{color:#000!important}
 .haut-page{border-radius:980px!important}
-[data-stem] .bo,[data-stem] .msg,[data-stem] .obj{border-color:transparent!important} [data-stem] .msg{background:#f0f0f3!important}.patch.son[data-stem]{margin-bottom:6px;overflow:hidden}@media(max-width:700px){.patch.son[data-stem]{height:40px;min-height:40px;margin-bottom:4px;padding-block:1px}}.plug .msg{background:#f0f0f3!important;border-color:transparent!important}.patch .vrad{row-gap:8px!important}
+[data-stem] .bo,[data-stem] .msg,[data-stem] .obj{border-color:transparent!important} [data-stem] .msg{background:#f0f0f3!important}.patch.son[data-stem]{margin-bottom:6px;overflow:hidden}@media(max-width:700px){.patch.son[data-stem]{height:40px;min-height:40px;margin-bottom:4px;padding-block:1px}}.plug .msg{background:#f0f0f3!important;border-color:transparent!important}button:active,.msg:active,.bo:active,summary:active{scale:.94;filter:brightness(.9)}a.carte:active{scale:.985}.patch .vrad{row-gap:8px!important}
 .bo,.msg,.obj{background:#fff!important;border-color:#000!important}
 header.haut,header.haut-site{background:rgba(251,251,253,.86)!important;border-bottom-color:rgba(255,255,255,.6)}
 .barre-son{background:rgba(251,251,253,.86)!important;border-top:1px solid rgba(255,255,255,.7)!important}
