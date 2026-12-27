@@ -12,8 +12,10 @@
 <link rel="icon" href="./favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="./icone-32.png"><link rel="apple-touch-icon" href="./icone-180.png">
 <link rel="preload" href="./medias/ibm-plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="site.css?v=392a6636">
+<link rel="canonical" href="https://rosenull.cc/">
 </head>
 <body>
+<a class="evite" href="#contenu">Aller au contenu</a>
 <header class="haut"><nav aria-label="Pages"><a href="./" aria-current="page">rose.null</a><a href="./liens/">Liens</a><a href="./sons/">Sons</a><a href="./manuel/">Manuel</a><a href="./plugin/">Plugin</a></nav></header>
 <style>
 /* la barre est aussi posée dans le manuel et la page update, qui n'ont pas les jetons du site : elle porte les siens */
@@ -71,7 +73,7 @@ body { padding-bottom: calc(44px + env(safe-area-inset-bottom, 0px)) !important 
   function premier(e) { if (e.target.closest && e.target.closest('.barre-son button, [data-son]')) return;
     document.removeEventListener('pointerdown', premier, true); document.removeEventListener('keydown', premier, true); lance(); }
   document.addEventListener('pointerdown', premier, true); document.addEventListener('keydown', premier, true);
-  lance();
+  if (st.j) lance();
   z.addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b) return;
     var q = b.dataset.a;
@@ -81,7 +83,7 @@ body { padding-bottom: calc(44px + env(safe-area-inset-bottom, 0px)) !important 
     else if (q === 'muet') { a.muted = !a.muted; garde('rn-son-muet', a.muted ? '1' : '0'); }
     maj();
   });
-  window.addEventListener('pagehide', function () { try { sessionStorage.setItem('rn-son-pos', JSON.stringify({ i: i, t: a.currentTime })); } catch (e) {} });
+  window.addEventListener('pagehide', function () { try { sessionStorage.setItem('rn-son-pos', JSON.stringify({ i: i, t: a.currentTime, j: !a.paused })); } catch (e) {} });
 })();</script><style>
 .haut-page { position: fixed; z-index: 29; right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(46px + env(safe-area-inset-bottom, 0px)); font: inherit; font-size: 12px;
   background: var(--blanc); color: var(--noir); border: 1px solid var(--noir); padding: 6px 10px; cursor: pointer; opacity: 0; visibility: hidden; transform: translateY(8px);
@@ -101,7 +103,7 @@ body { padding-bottom: calc(44px + env(safe-area-inset-bottom, 0px)) !important 
   document.addEventListener('contextmenu', function (e) { if (media(e)) e.preventDefault(); });
   document.addEventListener('dragstart', function (e) { if (media(e)) e.preventDefault(); });
 })();</script>
-<main class="acc ap"><style>
+<main id="contenu" tabindex="-1" class="acc ap"><style>
 .ap{letter-spacing:-.01em;line-height:1.47;font-size:17px}
 .ap h1{font-size:clamp(52px,9vw,104px);line-height:1.07;margin:0}.ap h2{font-size:clamp(38px,6vw,64px);line-height:1.07;margin:0}.ap h3{font-size:28px;margin:0}
 .ap section{text-align:center;padding:96px 16px 0}.ap .sous{font-size:clamp(20px,2.4vw,28px);line-height:1.25;color:var(--doux);margin:14px auto 0;max-width:30ch}
@@ -304,5 +306,14 @@ header.haut,header.haut-site{margin-left:calc(50% - 50vw)!important;margin-right
 .patch .bo.hslb,.patch .vrad,.patch .com{background:transparent!important;border:0!important;box-shadow:none!important;backdrop-filter:none;-webkit-backdrop-filter:none}
 @media(prefers-reduced-transparency:reduce){.ap .carte,.patch,.lc,.ap .chiffres,header.haut,header.haut-site,.barre-son,.bo,.msg{background:#f5f5f7!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-</style><details class="mentions" style="margin:0;padding:12px 16px 90px;text-align:center;font-size:12px"><summary style="cursor:pointer">Mentions légales</summary><p style="margin:8px 0 0">Hébergeur : GitHub, Inc., 88 Colin P. Kelly Jr. St., San Francisco, CA 94107, États-Unis.</p></details></body>
+/* zones tactiles (27/12) : la zone touchable grandit, le dessin reste */
+header.haut nav a,header.haut-site nav a,.barre-son a,.barre-son button{position:relative}
+header.haut nav a::after,header.haut-site nav a::after,.barre-son a::after,.barre-son button::after{content:"";position:absolute;inset:-6px 0}
+.patch .vr{position:relative}.patch .vr::after{content:"";position:absolute;inset:-3px 0}
+/* lien clavier, visible seulement quand il a le focus */
+.evite{position:fixed;left:8px;top:-99px;z-index:100;background:#fff;color:#1d1d1f;padding:12px 16px;border-radius:12px}.evite:focus{top:8px}
+#contenu:focus{outline:none!important}
+/* façade du manuel sur téléphone : elle défile, comme le chemin du son, au lieu de rapetisser */
+@media(max-width:700px){.facade-l{overflow-x:auto}.facade-l svg{min-width:820px}}
+</style><details class="mentions" style="margin:0;padding:12px 16px 90px;text-align:center;font-size:12px"><summary style="cursor:pointer;padding:12px 0;margin:-12px 0">Mentions légales</summary><p style="margin:8px 0 0">Hébergeur : GitHub, Inc., 88 Colin P. Kelly Jr. St., San Francisco, CA 94107, États-Unis.</p></details></body>
 </html>
