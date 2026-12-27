@@ -179,7 +179,7 @@ body { padding-bottom: calc(44px + env(safe-area-inset-bottom, 0px)) !important 
   // les formes d'onde apparaissent dès l'ouverture (le contexte reste endormi jusqu'au premier geste)
   ctx = new AC(); charge(son);
   if (window.rnSon) window.rnSon.a.addEventListener('play', tout);
-})();</script><img src="../medias/plugin/fenetre-aurore.webp" width="1760" height="872" alt=""><img src="../medias/plugin/fenetre-moteurs.webp" width="1760" height="872" alt=""></main>
+})();</script><img src="../medias/plugin/fenetre-aurore.webp" width="1760" height="872" alt=""><img src="../medias/plugin/fenetre-moteurs.webp" width="1760" height="872" alt=""><h2>effets</h2><img src="../medias/plugin/fenetre-effets-liste.webp" width="1760" height="872" alt="" loading="lazy"><img src="../medias/plugin/fenetre-effets.webp" width="1760" height="872" alt="" loading="lazy"></main>
 <style>
 /* page sons : une toile de patch Pure Data (boîtes objet, message, nombre, tableau, câbles fins et câbles signal épais) */
 .pd { --fil: #000; font-size: 12px; font-family: "DejaVu Pd", var(--texte) }
@@ -269,7 +269,7 @@ body { padding-bottom: calc(44px + env(safe-area-inset-bottom, 0px)) !important 
   .pd .son .msg { padding: 5px 8px } .pd .son .tab { height: 32px } }
 </style>
 <style>.pd.plug img { display: block; width: 100%; height: auto; border: 1px solid #000; margin: 16px 0 }
-.pd.plug section { padding: 8px 0 0; max-width: 420px } .pd.plug .son { grid-column: auto } .pd.plug .nom { font-size: 14px }</style>
+.pd.plug section { padding: 8px 0 0; max-width: 420px } .pd.plug .son { grid-column: auto } .pd.plug .nom { font-size: 14px } .pd.plug h2 { margin: 48px 0 0 }</style>
 <script>(function () { var a = new Audio(), P = document.querySelectorAll('.plug [data-f]');
   P.forEach(function (b) { b.addEventListener('click', function () { if (window.rnSon) window.rnSon.a.pause(); a.src = b.dataset.f; a.play().catch(function () {}); });
     b.nextElementSibling.addEventListener('click', function () { a.pause(); }); });
@@ -302,7 +302,7 @@ body h1:not(pre):not(code),body h2:not(pre):not(code),body h3:not(pre):not(code)
 .ap .carte,.patch.maitre,.patch.son,.lc,.ap .chiffres{background:#fff!important;border:1px solid #000!important}
 .ap .carte:hover{transform:none;background:var(--c4)!important}.ap .carte:hover *{color:#000!important}
 .haut-page{border-radius:980px!important}
-[data-stem] .bo,[data-stem] .msg,[data-stem] .obj{border-color:transparent!important}
+[data-stem] .bo,[data-stem] .msg,[data-stem] .obj{border-color:transparent!important} [data-stem] .msg{background:#f0f0f3!important}.patch.son[data-stem]{margin-bottom:6px;overflow:hidden}@media(max-width:700px){.patch.son[data-stem]{height:40px;min-height:40px;margin-bottom:4px;padding-block:1px}}.plug .msg{background:#f0f0f3!important;border-color:transparent!important}.patch .vrad{row-gap:8px!important}
 .bo,.msg,.obj{background:#fff!important;border-color:#000!important}
 header.haut,header.haut-site{background:rgba(251,251,253,.86)!important;border-bottom-color:rgba(255,255,255,.6)}
 .barre-son{background:rgba(251,251,253,.86)!important;border-top:1px solid rgba(255,255,255,.7)!important}
