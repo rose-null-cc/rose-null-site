@@ -214,6 +214,20 @@ main.acc:not(.cl) .pose img { width: auto; max-width: 100%; max-height: 72vh }  
 a:focus-visible, button:focus-visible { outline: 2px solid var(--c4); outline-offset: 3px }
 .tuiles .tu:focus-visible { outline: 2px solid var(--encre); outline-offset: 6px }
 .lv-nav a:focus-visible, .lc .ext:focus-visible { outline: 2px solid var(--c4); outline-offset: 3px }
+.lv-page .lc figcaption { padding: 2px 14px 10px }
+.lv-boutons { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 16px }
+.lv-boutons a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border: 1px solid #000; border-radius: 980px; background: #fff; color: #000; text-decoration: none; font-size: 14px }
+.lv-boutons a:hover, .lv-boutons a:focus-visible { border-color: #ff5b1f } .lv-boutons svg { display: block; width: 16px; height: 16px }
+.lv-page .lv-grille.ig3 { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 440px }
+.lv-page .emb.ig { width: 100%; max-width: none; max-height: none; margin: 0 }
+.lv-page .emb.ig:not(.on) { aspect-ratio: 1; height: auto }
+.lv-page .emb.ig .emb-titre { display: none }
+.lv-page .lv-grille.ig3 .lc:has(.emb.on) { grid-column: 1 / -1 }
+.lv-page .rangee { display: grid; grid-template-columns: repeat(2, 1fr); gap: 13px; margin: 24px 0 21px }
+.lv-page .rangee a { display: flex; align-items: center; justify-content: center; min-height: 64px; border: 1px solid #000; border-radius: 24px; background: #fff; color: #000; text-decoration: none; font-size: clamp(16px, 3vw, 24px) }
+.lv-page .rangee a:hover, .lv-page .rangee a:focus-visible { border-color: #ff5b1f }
+@media (max-width: 860px) { .lv-page .lv-grille.sp3 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px } .lv-page .lv-grille.sp3 .lc:has(.emb.on) { grid-column: 1 / -1 }
+  .lv-page .lv-grille.sp3 figcaption { grid-template-columns: minmax(0, 1fr); padding: 0 10px 6px; font-size: 12px } .lv-page .lv-grille.sp3 .ext { grid-column: 1; grid-row: auto } }
 @media (max-width: 860px) { .ab .ab-rang.mix.bio-fort { grid-template-columns: minmax(0, 1fr); min-height: 0 } .emb.ig { aspect-ratio: auto; max-height: none; width: 100%; max-width: 440px; margin-inline: auto; height: calc(min(100vw - 32px, 440px) * 2.332) } }      /* 375 px : 343 x 800 comme avant ; tablette : 440 px de large au lieu de 721, sans défilement interne (audit 768 px, 12/12) */
 /* l'image d'abord (20/11) : elle remplit le premier écran ; les mots viennent en descendant */
 .ecran1 { height: calc(100svh - 44px); margin: 0 0 12vh }
