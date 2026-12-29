@@ -118,18 +118,20 @@ body { padding-bottom: calc(44px + env(safe-area-inset-bottom, 0px)) !important 
 .ap .pilule{font:inherit;border:0;border-radius:980px;background:var(--c4);color:#1d1d1f;padding:13px 21px;min-height:44px;cursor:pointer}
 .ap .lien{color:var(--lien);text-decoration:none}
 .ap .large{display:block;width:100%;max-width:1200px;margin:55px auto 0;border-radius:28px;object-fit:cover;height:clamp(360px,62vh,640px);object-position:28% 45%}
-.ap .maree{margin:112px calc(50% - 50vw) 0;padding:89px 13px 55px;background:#000;color:#f5f5f7}
+.ap .maree{margin:0 calc(50% - 50vw) 55px;padding:89px 13px 55px;background:#000;color:#f5f5f7}
 .ap .onde{display:block;width:100%;max-width:1024px;height:clamp(300px,42vw,440px);margin:34px auto;border-radius:28px}
 .ap .lieux{display:inline-flex;gap:2px;background:#1d1d1f;border-radius:980px;padding:4px}
 .ap .lieux button{font:inherit;font-size:15px;border:0;background:none;color:#f5f5f7;border-radius:980px;padding:8px 21px;min-height:40px;cursor:pointer}.ap .lieux button[aria-pressed=true]{background:var(--c4);color:#1d1d1f}
 .ap .jouer{width:64px;height:64px;border-radius:50%;border:0;background:var(--c4);color:#1d1d1f;display:inline-grid;place-items:center;cursor:pointer}.ap .jouer svg{width:24px;height:24px;fill:currentColor}
+.ap .instrument .jouer{width:44px;height:44px;margin-top:21px}.ap .instrument .jouer svg{width:16px;height:16px}
 .ap .jouer .s,.ap .jouer[aria-pressed=true] .p{display:none}.ap .jouer[aria-pressed=true] .s{display:block}
 .ap .dose{display:inline-flex;align-items:center;gap:13px;color:#86868b;font-size:15px}.ap input[type=range]{width:180px;height:44px;accent-color:var(--c4)}
-.ap .instrument{margin:0 calc(50% - 50vw);padding-bottom:55px;background:var(--zone)}.ap .instrument img{display:block;width:100%;max-width:1024px;height:auto;margin:34px auto;border-radius:24px}
+.ap .instrument{margin:55px calc(50% - 50vw) 0;padding-bottom:55px;background:var(--zone)}.ap .instrument img{display:block;width:100%;max-width:1024px;height:auto;margin:34px auto;border-radius:24px}.ap .plans{display:flex;gap:13px;max-width:1024px;margin:0 auto 34px;padding:0 13px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 13px;scrollbar-width:none}.ap .instrument .plans img{flex:0 0 86%;width:86%;margin:0;background:#000;scroll-snap-align:start}@media(min-width:720px){.ap .plans{flex-wrap:wrap;overflow:visible}.ap .instrument .plans img{flex:1 1 calc(50% - 13px);width:calc(50% - 13px)}}
 .ap .chiffres{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));max-width:880px;margin:0 auto;gap:21px}.ap .chiffres a{color:inherit;text-decoration:none}.ap .chiffres b{display:block;font-size:clamp(40px,6vw,64px);font-weight:600;letter-spacing:-.03em;line-height:1}.ap .chiffres span{color:var(--doux)}
-.ap .grille{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:13px;max-width:1200px;margin:13px auto 0}
+.ap .grille{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:13px;max-width:1200px;margin:13px auto 21px}
 .ap .carte{grid-column:span 2;background:var(--zone);border-radius:28px;padding:34px 34px;text-align:center;color:inherit;text-decoration:none;overflow:hidden}
 .ap .carte:hover{color:inherit}.ap .carte p{color:var(--doux);margin:8px 0 0}.ap .carte em{display:block;font-style:normal;color:var(--lien);margin-top:8px}
+.ap .carte.mini{grid-column:span 2;display:flex;align-items:center;justify-content:center;min-height:64px;padding:8px 4px}.ap .mini h3{font-size:clamp(18px,3vw,24px)}
 .ap .double{grid-column:span 3}.ap .double img{display:block;width:100%;height:240px;object-fit:cover;border-radius:16px;margin-top:21px}
 @media(max-width:700px){.ap section{padding-top:55px}.ap .carte,.ap .double{grid-column:1/-1}.ap .chiffres{grid-template-columns:repeat(2,minmax(0,1fr))}
 .ap .lieux{display:grid;grid-template-columns:1fr 1fr;border-radius:24px;width:100%;max-width:343px}}
@@ -154,21 +156,22 @@ body { padding-bottom: calc(44px + env(safe-area-inset-bottom, 0px)) !important 
 <section><h1>rose.null</h1><p class="sous">Saxophoniste, multi-instrumentiste et compositeur.</p>
 <div class="actions"><button class="pilule" type="button" id="ecouter">Écouter</button><a class="lien" href="#instrument">L’instrument ›</a></div>
 <img class="large" src="medias/photo-sax.jpg" alt=""></section>
+<section class="instrument" id="instrument"><h2>L’instrument</h2><p class="sous">rose.null_music.system</p>
+<button class="jouer" type="button" aria-label="Écouter Aurore" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="p" d="M7 4l13 8-13 8z"/><path class="s" d="M6 6h12v12H6z"/></svg></button>
+<img src="medias/affiche-boitier.jpg" alt="" width="1600" height="860" loading="lazy"><div class="plans" tabindex="0" aria-label="Gros plans du boîtier"><img src="medias/plans/p0.webp" alt="" width="1200" height="900" loading="lazy"><img src="medias/plans/p1.webp" alt="" width="1200" height="900" loading="lazy"><img src="medias/plans/p2.webp" alt="" width="1200" height="900" loading="lazy"><img src="medias/plans/p3.webp" alt="" width="1200" height="900" loading="lazy"></div><div class="chiffres"><a href="manuel/#sound"><b>19</b><span>moteurs</span></a><a href="manuel/#process"><b>25</b><span>effets</span></a><a href="manuel/#tape"><b>4</b><span>pistes</span></a><a href="manuel/#master"><b>14</b><span>machines</span></a></div></section>
 <section class="maree" id="maree"><h2>MARÉE</h2>
 <canvas class="onde" aria-hidden="true"></canvas>
 <div class="lieux" role="group" aria-label="Lieu"><button type="button" data-l="grotte" aria-pressed="true">la grotte</button><button type="button" data-l="phare" aria-pressed="false">le phare</button><button type="button" data-l="epave" aria-pressed="false">l’épave</button><button type="button" data-l="digue" aria-pressed="false">la digue</button></div>
 <div class="actions"><button class="jouer" type="button" aria-label="Lire" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="p" d="M7 4l13 8-13 8z"/><path class="s" d="M6 6h12v12H6z"/></svg></button><label class="dose">mix<input type="range" min="0" max="1" step=".01" value=".5"></label></div></section>
-<section class="instrument" id="instrument"><h2>L’instrument</h2><p class="sous">rose.null_music.system</p>
-<img src="medias/affiche-boitier.jpg" alt="" width="1600" height="860" loading="lazy"><div class="chiffres"><a href="manuel/#sound"><b>19</b><span>moteurs</span></a><a href="manuel/#process"><b>25</b><span>effets</span></a><a href="manuel/#tape"><b>4</b><span>pistes</span></a><a href="manuel/#master"><b>14</b><span>machines</span></a></div></section>
 <div class="grille">
-<a class="carte double" href="manuel/"><h3>Manuel</h3><p>Version 2.71</p><em>Lire ›</em><img src="medias/affiche-boitier.jpg" alt="" loading="lazy" style="object-position:12% 60%"></a>
+<a class="carte double" href="manuel/"><h3>Manuel</h3><p>Version 2.71</p><em>Lire ›</em><img src="medias/plans/p4.webp" alt="" loading="lazy" style="background:#000;object-fit:contain"></a>
 <a class="carte double" href="plugin/"><h3>Plugin</h3><p>Aurore, Souvenir, Trautonium et effets</p><em>Essayer ›</em><img src="medias/plugin/fenetre-aurore.webp" alt="" loading="lazy"></a>
-<a class="carte" href="sons/"><h3>Sons</h3><em>Écouter ›</em></a>
-<a class="carte" href="update/"><h3>Versions</h3><em>Voir ›</em></a>
-<a class="carte" href="liens/"><h3>Liens</h3><em>Suivre ›</em></a>
+<a class="carte mini" href="sons/"><h3>Sons</h3></a>
+<a class="carte mini" href="update/"><h3>Versions</h3></a>
+<a class="carte mini" href="liens/"><h3>Liens</h3></a>
 </div></main><script>
 (function(){
-var R=document.querySelector('.ap'),j=R.querySelector('.jouer'),mix=R.querySelector('input'),C=R.querySelector('.onde'),g=C.getContext('2d');
+var R=document.querySelector('.ap'),j=R.querySelector('.maree .jouer'),mix=R.querySelector('input'),C=R.querySelector('.onde'),g=C.getContext('2d');
 var base='medias/sons/',sec=new Audio(),mer=new Audio(),lieu='grotte',on=false,t=0;
 sec.preload=mer.preload='none';
 function charge(){if(!sec.src){sec.src=base+'beatrice-cc-flair.mp3';src()}}
@@ -180,13 +183,17 @@ function graphe(){var A=window.AudioContext||window.webkitAudioContext;if(ctx||!
  ctx.createMediaElementSource(sec).connect(gs);ctx.createMediaElementSource(mer).connect(gm);gs.connect(an);gm.connect(an);an.connect(ctx.destination)}
 function vol(){if(ctx){gs.gain.value=1-mix.value;gm.gain.value=+mix.value}else{sec.volume=1-mix.value;mer.volume=+mix.value}}
 function etat(x){on=x;j.setAttribute('aria-pressed',x);j.setAttribute('aria-label',x?'Arrêter':'Lire')}
-function joue(){charge();if(window.rnSon)window.rnSon.a.pause();graphe();if(ctx)ctx.resume();vol();mer.currentTime=sec.currentTime;sec.play().catch(stop);mer.play().catch(stop);etat(true)}
+function joue(){ins.pause();charge();if(window.rnSon)window.rnSon.a.pause();graphe();if(ctx)ctx.resume();vol();mer.currentTime=sec.currentTime;sec.play().catch(stop);mer.play().catch(stop);etat(true)}
 function stop(){sec.pause();mer.pause();etat(false)}
 j.onclick=function(){on?stop():joue()};sec.onended=stop;mix.oninput=vol;
 if(window.rnSon)window.rnSon.a.addEventListener('play',stop);
 R.querySelector('#ecouter').onclick=function(){joue();R.querySelector('#maree').scrollIntoView()};
 R.querySelectorAll('[data-l]').forEach(function(x){x.onclick=function(){lieu=x.dataset.l;R.querySelectorAll('[data-l]').forEach(function(y){y.setAttribute('aria-pressed',y===x)});
   if(!sec.src){joue();return}src();if(on){mer.currentTime=sec.currentTime;mer.play()}else joue()}});
+var ins=new Audio(),ji=R.querySelector('.instrument .jouer');ins.preload='none';ins.src='medias/plugin/aurore.mp3';
+ins.onplay=ins.onpause=function(){var x=!ins.paused;ji.setAttribute('aria-pressed',x);ji.setAttribute('aria-label',x?'Arrêter Aurore':'Écouter Aurore')};
+ji.onclick=function(){if(!ins.paused){ins.pause();ins.currentTime=0;return}stop();if(window.rnSon)window.rnSon.a.pause();ins.play().catch(function(){ins.pause()})};
+if(window.rnSon)window.rnSon.a.addEventListener('play',function(){if(!this.paused)ins.pause()});
 var calme=matchMedia('(prefers-reduced-motion: reduce)').matches,W=0,H=0,niv=0,choc=0,avant=0,vu=true,ronds=[],gouttes=[],bulles=[],onde=new Uint8Array(512).fill(128),scene;
 var OR='255,91,31',BL='245,245,247',BU='96,150,210';
 function taille(){var r=C.getBoundingClientRect(),k=Math.min(2,devicePixelRatio||1);if(!r.width)return;W=r.width;H=r.height;C.width=W*k;C.height=H*k;g.setTransform(k,0,0,k,0,0);lance()}
@@ -280,7 +287,7 @@ taille();
     l.addEventListener('mouseleave', function () { a.classList.remove('on'); });
   });
 })();</script>
-<nav class="suite" aria-label="Page suivante"><a href="sons/"><svg width="2" height="56" aria-hidden="true"><path d="M1 0V56"/></svg><span>sons</span></a></nav><style>.suite{display:flex;justify-content:center;padding:24px 0 40px}.suite a{display:flex;flex-direction:column;align-items:center;color:inherit;text-decoration:none}.suite path{stroke:currentColor;stroke-width:4}.suite span{position:relative;border:1px solid currentColor;background:#fff;color:#000;padding:12px 30px 12px 18px;font:18px/1 "IBM Plex Mono",ui-monospace,monospace}.suite span::before,.suite span::after{content:"";position:absolute;left:-1px;width:10px;height:4px;background:currentColor}.suite span::before{top:-1px}.suite span::after{bottom:-1px}.suite a:hover path,.suite a:focus-visible path{stroke:#ff5b1f}.suite a:hover span,.suite a:focus-visible span{background:#ff5b1f;border-color:#ff5b1f}</style><footer class="pied">rose.null · version 2.71 · © 2026 Louis Rose, tous droits réservés</footer>
+<footer class="pied">rose.null · version 2.71 · © 2026 Louis Rose, tous droits réservés</footer>
 <style id="theme">
 :root{--texte:"IBM Plex Mono",ui-monospace,Consolas,monospace;--mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;--display:"DejaVu Pd","IBM Plex Mono",ui-monospace,monospace;--encre:#1d1d1f;--noir:#1d1d1f;--doux:#6e6e73;--zone:#f5f5f7;--cadre:#e8e8ed;--grille:#d2d2d7;--c4:#ff5b1f;--lien:#b83b00}
 html{scroll-behavior:smooth}
@@ -362,15 +369,21 @@ details.mentions[open]::details-content{height:auto;transition-duration:220ms}
   if (img && !matchMedia('(prefers-reduced-motion: reduce)').matches) (function () {
     var N = 60, I = [], Z = document.createElement('div'), c = document.createElement('canvas'), x = c.getContext('2d'), vu = -1, ici = 0;
     Z.className = 'eclate'; c.width = 1200; c.height = 1000; c.setAttribute('role', 'img'); c.setAttribute('aria-label', 'Le boîtier rose.null, qui se monte pièce par pièce');
+    var petit = '';
+    function adresse(d, i) { return 'medias/eclate/' + d + 'e' + (i < 10 ? '0' : '') + i + '.webp?v=218a9e77'; }
+    // à l'arrêt, un écran qui a plus de 840 points reprend la dernière image en grand
+    function net() { if (!petit || c.clientWidth * devicePixelRatio <= 840) return; var m = new Image(); m.onload = function () { c.width = 1200; c.height = 1000; x.drawImage(m, 0, 0); }; m.src = adresse('', N - 1); }
     function dessine() { var k = Math.round(ici * (N - 1)); if (k === vu || !I[k] || !I[k].complete || !I[k].naturalWidth) return; vu = k; x.clearRect(0, 0, 1200, 1000); x.drawImage(I[k], 0, 0); }
     // les images ne sont chargées qu'à l'approche de la section
     new IntersectionObserver(function (e, o) { if (!e[0].isIntersecting) return; o.disconnect();
-      for (var i = 0; i < N; i++) (function (i) { var m = new Image(); m.onload = function () { vu = -1; pret(); }; m.src = 'medias/eclate/e' + (i < 10 ? '0' : '') + i + '.webp?v=fdbc36d6'; I[i] = m; })(i);
+      // petit écran (densité comptée jusqu'à 2 pendant le mouvement) : images 840x700
+      if (c.clientWidth * Math.min(devicePixelRatio || 1, 2) <= 840) { petit = 's/'; c.width = 840; c.height = 700; }
+      for (var i = 0; i < N; i++) (function (i) { var m = new Image(); m.onload = function () { vu = -1; pret(); }; m.src = adresse(petit, i); I[i] = m; })(i);
     }, { rootMargin: '100% 0px' }).observe(Z);
     Z.appendChild(c); img.before(Z); img.hidden = true; img.style.display = 'none';
     // joué une seule fois, quand les images sont là et le boîtier bien à l'écran ; il reste monté
     var t0 = 0, vu_ = false, prets = 0;
-    function pas(t) { if (!t0) t0 = t; ici = Math.min(1, (t - t0) / 2500); dessine(); if (ici < 1) requestAnimationFrame(pas); }
+    function pas(t) { if (!t0) t0 = t; ici = Math.min(1, (t - t0) / 2500); dessine(); if (ici < 1) requestAnimationFrame(pas); else net(); }
     function lance() { if (vu_ && prets === N) requestAnimationFrame(pas); }
     function pret() { if (++prets === N) lance(); dessine(); }
     new IntersectionObserver(function (e, o) { if (!e[e.length - 1].isIntersecting) return; o.disconnect(); vu_ = true; lance(); }, { threshold: .6 }).observe(c);

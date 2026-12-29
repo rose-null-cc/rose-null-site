@@ -202,15 +202,21 @@ details.mentions[open]::details-content{height:auto;transition-duration:220ms}
   if (img && !matchMedia('(prefers-reduced-motion: reduce)').matches) (function () {
     var N = 60, I = [], Z = document.createElement('div'), c = document.createElement('canvas'), x = c.getContext('2d'), vu = -1, ici = 0;
     Z.className = 'eclate'; c.width = 1200; c.height = 1000; c.setAttribute('role', 'img'); c.setAttribute('aria-label', 'Le boîtier rose.null, qui se monte pièce par pièce');
+    var petit = '';
+    function adresse(d, i) { return 'medias/eclate/' + d + 'e' + (i < 10 ? '0' : '') + i + '.webp?v=218a9e77'; }
+    // à l'arrêt, un écran qui a plus de 840 points reprend la dernière image en grand
+    function net() { if (!petit || c.clientWidth * devicePixelRatio <= 840) return; var m = new Image(); m.onload = function () { c.width = 1200; c.height = 1000; x.drawImage(m, 0, 0); }; m.src = adresse('', N - 1); }
     function dessine() { var k = Math.round(ici * (N - 1)); if (k === vu || !I[k] || !I[k].complete || !I[k].naturalWidth) return; vu = k; x.clearRect(0, 0, 1200, 1000); x.drawImage(I[k], 0, 0); }
     // les images ne sont chargées qu'à l'approche de la section
     new IntersectionObserver(function (e, o) { if (!e[0].isIntersecting) return; o.disconnect();
-      for (var i = 0; i < N; i++) (function (i) { var m = new Image(); m.onload = function () { vu = -1; pret(); }; m.src = 'medias/eclate/e' + (i < 10 ? '0' : '') + i + '.webp?v=fdbc36d6'; I[i] = m; })(i);
+      // petit écran (densité comptée jusqu'à 2 pendant le mouvement) : images 840x700
+      if (c.clientWidth * Math.min(devicePixelRatio || 1, 2) <= 840) { petit = 's/'; c.width = 840; c.height = 700; }
+      for (var i = 0; i < N; i++) (function (i) { var m = new Image(); m.onload = function () { vu = -1; pret(); }; m.src = adresse(petit, i); I[i] = m; })(i);
     }, { rootMargin: '100% 0px' }).observe(Z);
     Z.appendChild(c); img.before(Z); img.hidden = true; img.style.display = 'none';
     // joué une seule fois, quand les images sont là et le boîtier bien à l'écran ; il reste monté
     var t0 = 0, vu_ = false, prets = 0;
-    function pas(t) { if (!t0) t0 = t; ici = Math.min(1, (t - t0) / 2500); dessine(); if (ici < 1) requestAnimationFrame(pas); }
+    function pas(t) { if (!t0) t0 = t; ici = Math.min(1, (t - t0) / 2500); dessine(); if (ici < 1) requestAnimationFrame(pas); else net(); }
     function lance() { if (vu_ && prets === N) requestAnimationFrame(pas); }
     function pret() { if (++prets === N) lance(); dessine(); }
     new IntersectionObserver(function (e, o) { if (!e[e.length - 1].isIntersecting) return; o.disconnect(); vu_ = true; lance(); }, { threshold: .6 }).observe(c);
