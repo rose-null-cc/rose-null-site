@@ -28,7 +28,7 @@ if(c&&e.viewTransition)e.viewTransition.ready.then(function(){document.documentE
 /* la barre est aussi posée dans le manuel et la page update, qui n'ont pas les jetons du site : elle porte les siens */
 .barre-son { --noir: #000; --doux: #6f6f6f; --c4: #ff5b1f; --gris-barre: #707070; --gris-eq: #c4c4c4; --filet: #e2e2e2 }
 .haut-page { --noir: #000; --blanc: #fff }
-.barre a, .barre button { display: inline-flex; align-items: center; min-height: 32px } .barre { padding-block: 0 }      /* manuel et update : zones tactiles de 32 px (audit bureau 12/12) */
+.barre a, .barre button { display: inline-flex; align-items: center; min-height: 32px } .barre { padding-block: 0 }      /* manuel et update : zones tactiles de 32 px */
 h2.etiq a { display: inline-flex; align-items: center; min-height: 32px }
 .barre-son { position: fixed; z-index: 30; left: 0; right: 0; bottom: 0; background: rgba(255,255,255,.94); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
   font-family: "IBM Plex Mono", ui-monospace, Consolas, monospace; font-size: 12px; color: var(--gris-barre); box-shadow: 0 -1px 0 var(--filet);
@@ -255,8 +255,7 @@ body { padding-bottom: calc(44px + env(safe-area-inset-bottom, 0px)) !important 
 .pd .num { min-width: 6ch; font-variant-numeric: tabular-nums; margin-left: auto }
 .pd .tab { position: relative; display: block; width: 100%; height: 84px; border: 1px solid var(--fil); background: #fff; cursor: pointer; padding: 0 }
 .pd .tab svg { position: absolute; inset: 0; width: 100%; height: 100% }
-.pd .tab polyline { fill: none; stroke: #000; stroke-width: 1; vector-effect: non-scaling-stroke }
-.pd .tab .nom { position: absolute; left: 3px; top: 1px; font: inherit; background: #fff; padding: 0 2px }
+.pd .tab path { fill: none; stroke: #8a8a8e; stroke-width: 2; vector-effect: non-scaling-stroke }
 .pd .tab .tete-l { position: absolute; top: 0; bottom: 0; width: 1px; left: 0; background: var(--c4); display: none }
 .pd .patch.joue .tab .tete-l { display: block }
 .pd .com { color: #000; line-height: 1.5; max-width: 40ch; overflow-wrap: anywhere }
@@ -291,16 +290,24 @@ body { padding-bottom: calc(44px + env(safe-area-inset-bottom, 0px)) !important 
 .pd .vr:focus-visible { outline: 1px dotted #000; outline-offset: 2px } .pd .vr .com { white-space: nowrap }
 .pd .vrad .io.s { bottom: auto; top: 16px; left: 0 }
 .pd .cmt { display: block; margin-top: 14px }
-/* un seul écran (24/12, Louis : « plus évident, sans descendre ») : MARÉE à gauche, les sons en liste à droite */
+/* un seul écran : MARÉE à gauche, les sons en liste à droite */
 .pd .tete-pd { padding: 10px 0 4px } .pd .tete-pd h1 { font-size: 40px } .pd .tete-pd .lg { width: 48px }
 .pd .toile { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-rows: repeat(var(--n), auto); gap: 0 40px; padding: 10px 0 56px; align-content: start }
 .pd .toile .maitre { grid-column: 1; grid-row: 1 / -1; align-self: start; max-width: none; margin: 0; padding: 16px; background: #ececec; border: 1px solid #000 }
 .pd .toile .maitre.en-avant > .ligne { max-width: none }
 .pd .toile .maitre .cnv-l { font-size: 44px; margin: 0 0 16px } .pd .toile .maitre .ligne { margin-bottom: 18px } .pd .toile .maitre .mixl { margin-bottom: 22px }
 .pd .toile .maitre .ligne:last-child { margin-bottom: 0 }
-.pd .son { grid-column: 2; display: flex; gap: 10px; align-items: center; padding: 5px 0; border-bottom: 1px solid #ddd }
-.pd .son .msg { padding: 6px 10px } .pd .son .tab { flex: 1; min-width: 0; width: auto; height: 44px } .pd .son .num { margin: 0 }
-.pd .son .io { display: none }
+.pd .son { grid-column: 2; display: flex; gap: 14px; align-items: center; padding: 4px 12px; border-bottom: 1px solid #ddd }
+.pd .son .corps { flex: 1; min-width: 0 } .pd .son .titre { display: flex; justify-content: space-between; gap: 10px; margin: 0 0 2px; line-height: 18px }
+.pd .son .tab { height: 34px } .pd .son .num { margin: 0; min-width: 0 }
+.pd button.rond { flex: 0 0 56px; width: 56px; height: 56px; border: 0; border-radius: 50%; background: #ff5b1f; display: grid; place-items: center; cursor: pointer }
+.pd .son button.rond { flex-basis: 44px; width: 44px; height: 44px }
+.pd .rond svg { width: 22px; height: 22px; fill: #1d1d1f } .pd .son .rond svg { width: 18px; height: 18px }
+.pd .rond .s, .pd .rond[aria-pressed=true] .p { display: none } .pd .rond[aria-pressed=true] .s { display: inline }
+.pd .sur { margin: -8px 0 16px; min-height: 18px }
+.pd .rangee { display: grid; grid-template-columns: repeat(3, 1fr); gap: 13px; margin: 55px 0 21px }
+.pd .rangee a { display: flex; align-items: center; justify-content: center; min-height: 64px; border: 1px solid #000; border-radius: 24px; background: #fff; color: #000; text-decoration: none; font-size: clamp(16px, 3vw, 24px) }
+.pd .rangee a:hover, .pd .rangee a:focus-visible { border-color: #ff5b1f }
 .pd .maitre .mixl .hslb { line-height: 0 } .pd .maitre .mixl .vol { display: flex; width: 100%; gap: 14px }
 .pd .maitre .mixl .hslb { flex: 1; min-width: 0 } .pd .maitre .mixl .hsl { width: 100%; height: 34px; border-width: 2px }
 .pd .maitre .mixl .hsl::-webkit-slider-thumb { width: 6px; height: 34px; background: #000 }
@@ -308,13 +315,14 @@ body { padding-bottom: calc(44px + env(safe-area-inset-bottom, 0px)) !important 
 .pd .maitre .mixl .com { font-size: clamp(20px, 2.4vw, 32px); line-height: 34px }
 @media (max-width: 900px) {
   .pd .toile { grid-template-columns: minmax(0, 1fr); grid-template-rows: none }
-  .pd .toile .maitre { grid-column: 1; grid-row: auto; padding: 10px; margin-bottom: 8px } .pd .son { grid-column: 1; gap: 8px; padding: 3px 0 }
+  .pd .toile .maitre { grid-column: 1; grid-row: auto; padding: 10px; margin-bottom: 8px } .pd .son { grid-column: 1; gap: 10px; padding: 1px 10px } .pd .son.patch[data-stem] { margin-bottom: 4px }
+  .pd .son .titre { line-height: 15px; margin: 0 } .pd .son .tab { height: 20px } .pd .son button.rond { flex-basis: 36px; width: 36px; height: 36px }
   .pd .toile .maitre .cnv-l { font-size: 28px; margin-bottom: 8px } .pd .toile .maitre .ligne { margin-bottom: 10px }
   .pd .maitre svg.cables, .pd .maitre .io, .pd .maitre .chaine, .pd .maitre .demi { display: none }
   .pd .maitre .mixl .hsl { height: 30px } .pd .maitre .mixl .hsl::-webkit-slider-thumb { height: 30px }
   .pd .maitre .mer { justify-content: flex-start } .pd .maitre .vrad { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 24px }
   .pd .maitre .droite { justify-content: flex-start }
-  .pd .son .msg { padding: 5px 8px } .pd .son .tab { height: 32px } }
+  .pd .sur { margin: -30px 0 12px; text-align: right } }
 </style>
 <style>
 .pd.plug .tete-pd { justify-content: center; padding: 24px 0 0 } .pd.plug .tete-pd h1 { font-size: clamp(56px, 13vw, 160px) }
@@ -323,16 +331,11 @@ body { padding-bottom: calc(44px + env(safe-area-inset-bottom, 0px)) !important 
 .pd.plug article { padding-top: 48px } .pd.plug h2 { margin: 48px 0 0; text-align: center; font-size: clamp(28px, 5vw, 48px); font-weight: 400 } .pd.plug article h2 { margin: 0 }
 .plug .ecoute { display: flex; align-items: center; gap: 16px; max-width: 720px; margin: 0 auto }
 .plug .ecoute canvas { flex: 1; min-width: 0; height: 56px }
-.pd.plug button.rond { flex: 0 0 56px; width: 56px; height: 56px; border: 0; border-radius: 50%; background: #ff5b1f; display: grid; place-items: center; cursor: pointer }
-.plug .rond svg { width: 22px; height: 22px; fill: #1d1d1f } .plug .rond .s, .plug .rond[aria-pressed=true] .p { display: none } .plug .rond[aria-pressed=true] .s { display: inline }
 .plug .ab { justify-content: center; margin-top: 16px } .plug .bascule { display: flex; gap: 8px }
 .pd.plug .bascule button { min-height: 44px; min-width: 88px; padding: 0 18px; border: 1px solid #000; border-radius: 980px; background: #fff; cursor: pointer } .pd.plug .bascule button[aria-pressed=true] { background: #ff5b1f }
 .plug .tuiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px; margin-top: 16px } .plug .tuiles.effets { grid-template-columns: repeat(auto-fill, minmax(156px, 1fr)) }
 .pd.plug .tuiles img { margin: 0; border: 1px solid #000!important; border-radius: 16px; background: #fff }
 .pd.plug .loupe { overflow-x: auto; cursor: zoom-in } .pd.plug .loupe.g { cursor: zoom-out } .pd.plug .loupe.g img { width: 880px; max-width: none }
-.plug .rangee { display: grid; grid-template-columns: repeat(3, 1fr); gap: 13px; margin: 55px 0 21px }
-.plug .rangee a { display: flex; align-items: center; justify-content: center; min-height: 64px; border: 1px solid #000; border-radius: 24px; background: #fff; color: #000; text-decoration: none; font-size: clamp(16px, 3vw, 24px) }
-.plug .rangee a:hover, .plug .rangee a:focus-visible { border-color: #ff5b1f }
 </style>
 <footer class="pied">rose.null · version 2.71 · © 2026 Louis Rose, tous droits réservés</footer>
 <style id="theme">
@@ -362,7 +365,7 @@ body h1:not(pre):not(code),body h2:not(pre):not(code),body h3:not(pre):not(code)
 .ap .carte,.patch.maitre,.patch.son,.lc,.ap .chiffres{background:#fff!important;border:1px solid #000!important}
 @media(hover:hover) and (pointer:fine){.ap .carte:hover{background:var(--c4)!important}.ap .carte:hover *{color:#000!important}}
 .haut-page{border-radius:980px!important}
-[data-stem] .bo,[data-stem] .msg,[data-stem] .obj{border-color:transparent!important} [data-stem] .msg{background:#f0f0f3!important}.patch.son[data-stem]{margin-bottom:6px;overflow:hidden}@media(max-width:700px){.patch.son[data-stem]{height:40px;min-height:40px;margin-bottom:4px;padding-block:1px}}.plug .msg{background:#f0f0f3!important;border-color:transparent!important}button,.msg,.bo,summary,a.carte{transition:scale 160ms cubic-bezier(.23,1,.32,1)}button:active,.msg:active,.bo:active,summary:active{scale:.97;filter:brightness(.9)}a.carte:active{scale:.985}.emb-go:hover .play,.emb-go:focus-visible .play{color:#000!important}@media(prefers-reduced-motion:reduce){button,.msg,.bo,summary,a.carte{transition:none}}.patch .vrad{row-gap:8px!important}
+[data-stem] .bo,[data-stem] .msg,[data-stem] .obj{border-color:transparent!important} [data-stem] .msg{background:#f0f0f3!important}.patch.son[data-stem]{margin-bottom:6px;overflow:hidden}.plug .msg{background:#f0f0f3!important;border-color:transparent!important}button,.msg,.bo,summary,a.carte{transition:scale 160ms cubic-bezier(.23,1,.32,1)}button:active,.msg:active,.bo:active,summary:active{scale:.97;filter:brightness(.9)}a.carte:active{scale:.985}.emb-go:hover .play,.emb-go:focus-visible .play{color:#000!important}@media(prefers-reduced-motion:reduce){button,.msg,.bo,summary,a.carte{transition:none}}.patch .vrad{row-gap:8px!important}
 .bo,.msg,.obj{background:#fff!important;border-color:#000!important}
 header.haut,header.haut-site{background:rgba(251,251,253,.86)!important;border-bottom-color:rgba(255,255,255,.6)}
 .barre-son{background:rgba(251,251,253,.86)!important;border-top:1px solid rgba(255,255,255,.7)!important}
@@ -385,7 +388,7 @@ header.haut,header.haut-site{margin-left:calc(50% - 50vw)!important;margin-right
 .patch .bo.hslb,.patch .vrad,.patch .com{background:transparent!important;border:0!important;box-shadow:none!important;backdrop-filter:none;-webkit-backdrop-filter:none}
 @media(prefers-reduced-transparency:reduce){.ap .carte,.patch,.lc,.ap .chiffres,header.haut,header.haut-site,.barre-son,.bo,.msg{background:#f5f5f7!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-/* zones tactiles (27/12) : la zone touchable grandit, le dessin reste */
+/* zones tactiles : la zone touchable grandit, le dessin reste */
 header.haut nav a,header.haut-site nav a,.barre-son a,.barre-son button{position:relative}
 header.haut nav a::after,header.haut-site nav a::after,.barre-son a::after,.barre-son button::after{content:"";position:absolute;inset:-6px 0}
 .patch .vr{position:relative}.patch .vr::after{content:"";position:absolute;inset:-3px 0}
@@ -397,7 +400,7 @@ header.haut nav a::after,header.haut-site nav a::after,.barre-son a::after,.barr
 </style><style id="anime">
 .glisse{position:absolute;inset:0;z-index:1;background:#ff5b1f;pointer-events:none;transition:clip-path 250ms cubic-bezier(.77,0,.175,1)}.glisse span{position:absolute;display:flex;align-items:center;justify-content:center;white-space:nowrap;color:#1d1d1f}
 .a-glisse{position:relative}
-.patch .tab svg.rempli{position:absolute;margin:0;pointer-events:none;clip-path:inset(0 100% 0 0)}.patch .tab svg.rempli polyline{stroke:#ff5b1f!important}
+.patch .tab svg.rempli{position:absolute;margin:0;pointer-events:none;clip-path:inset(0 100% 0 0)}.patch .tab svg.rempli path{stroke:#ff5b1f!important}
 :root{interpolate-size:allow-keywords}
 details.mentions::details-content{height:0;overflow:clip;transition:height 160ms cubic-bezier(.23,1,.32,1),content-visibility 160ms allow-discrete}
 details.mentions[open]::details-content{height:auto;transition-duration:220ms}
@@ -485,7 +488,7 @@ details.mentions[open]::details-content{height:auto;transition-duration:220ms}
     var touche = false, t = 0, avant = 0;
     ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(function (e) { addEventListener(e, function () { touche = true; }, { once: true, passive: true }); });
     function pas(n) { t += avant ? Math.min(50, n - avant) / 1000 : 0; avant = n;
-      // départ vif puis long ralenti (29/12 : « plus rapide puis lent »), à l'ouverture comme à la fermeture
+      // départ vif puis long ralenti, à l'ouverture comme à la fermeture
       function vif(x) { return 1 - Math.pow(1 - Math.min(1, Math.max(0, x)), 4); }
       recul = vif((t - .1) / 1.8);
       ici = t < 2.4 ? vif((t - .4) / 1.3) : 1 - vif((t - 2.4)); peint(); if (t < 3.4) return requestAnimationFrame(pas);

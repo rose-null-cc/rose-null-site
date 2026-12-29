@@ -28,7 +28,7 @@ if(c&&e.viewTransition)e.viewTransition.ready.then(function(){document.documentE
 /* la barre est aussi posée dans le manuel et la page update, qui n'ont pas les jetons du site : elle porte les siens */
 .barre-son { --noir: #000; --doux: #6f6f6f; --c4: #ff5b1f; --gris-barre: #707070; --gris-eq: #c4c4c4; --filet: #e2e2e2 }
 .haut-page { --noir: #000; --blanc: #fff }
-.barre a, .barre button { display: inline-flex; align-items: center; min-height: 32px } .barre { padding-block: 0 }      /* manuel et update : zones tactiles de 32 px (audit bureau 12/12) */
+.barre a, .barre button { display: inline-flex; align-items: center; min-height: 32px } .barre { padding-block: 0 }      /* manuel et update : zones tactiles de 32 px */
 h2.etiq a { display: inline-flex; align-items: center; min-height: 32px }
 .barre-son { position: fixed; z-index: 30; left: 0; right: 0; bottom: 0; background: rgba(255,255,255,.94); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
   font-family: "IBM Plex Mono", ui-monospace, Consolas, monospace; font-size: 12px; color: var(--gris-barre); box-shadow: 0 -1px 0 var(--filet);
@@ -148,7 +148,7 @@ body h1:not(pre):not(code),body h2:not(pre):not(code),body h3:not(pre):not(code)
 .ap .carte,.patch.maitre,.patch.son,.lc,.ap .chiffres{background:#fff!important;border:1px solid #000!important}
 @media(hover:hover) and (pointer:fine){.ap .carte:hover{background:var(--c4)!important}.ap .carte:hover *{color:#000!important}}
 .haut-page{border-radius:980px!important}
-[data-stem] .bo,[data-stem] .msg,[data-stem] .obj{border-color:transparent!important} [data-stem] .msg{background:#f0f0f3!important}.patch.son[data-stem]{margin-bottom:6px;overflow:hidden}@media(max-width:700px){.patch.son[data-stem]{height:40px;min-height:40px;margin-bottom:4px;padding-block:1px}}.plug .msg{background:#f0f0f3!important;border-color:transparent!important}button,.msg,.bo,summary,a.carte{transition:scale 160ms cubic-bezier(.23,1,.32,1)}button:active,.msg:active,.bo:active,summary:active{scale:.97;filter:brightness(.9)}a.carte:active{scale:.985}.emb-go:hover .play,.emb-go:focus-visible .play{color:#000!important}@media(prefers-reduced-motion:reduce){button,.msg,.bo,summary,a.carte{transition:none}}.patch .vrad{row-gap:8px!important}
+[data-stem] .bo,[data-stem] .msg,[data-stem] .obj{border-color:transparent!important} [data-stem] .msg{background:#f0f0f3!important}.patch.son[data-stem]{margin-bottom:6px;overflow:hidden}.plug .msg{background:#f0f0f3!important;border-color:transparent!important}button,.msg,.bo,summary,a.carte{transition:scale 160ms cubic-bezier(.23,1,.32,1)}button:active,.msg:active,.bo:active,summary:active{scale:.97;filter:brightness(.9)}a.carte:active{scale:.985}.emb-go:hover .play,.emb-go:focus-visible .play{color:#000!important}@media(prefers-reduced-motion:reduce){button,.msg,.bo,summary,a.carte{transition:none}}.patch .vrad{row-gap:8px!important}
 .bo,.msg,.obj{background:#fff!important;border-color:#000!important}
 header.haut,header.haut-site{background:rgba(251,251,253,.86)!important;border-bottom-color:rgba(255,255,255,.6)}
 .barre-son{background:rgba(251,251,253,.86)!important;border-top:1px solid rgba(255,255,255,.7)!important}
@@ -171,7 +171,7 @@ header.haut,header.haut-site{margin-left:calc(50% - 50vw)!important;margin-right
 .patch .bo.hslb,.patch .vrad,.patch .com{background:transparent!important;border:0!important;box-shadow:none!important;backdrop-filter:none;-webkit-backdrop-filter:none}
 @media(prefers-reduced-transparency:reduce){.ap .carte,.patch,.lc,.ap .chiffres,header.haut,header.haut-site,.barre-son,.bo,.msg{background:#f5f5f7!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-/* zones tactiles (27/12) : la zone touchable grandit, le dessin reste */
+/* zones tactiles : la zone touchable grandit, le dessin reste */
 header.haut nav a,header.haut-site nav a,.barre-son a,.barre-son button{position:relative}
 header.haut nav a::after,header.haut-site nav a::after,.barre-son a::after,.barre-son button::after{content:"";position:absolute;inset:-6px 0}
 .patch .vr{position:relative}.patch .vr::after{content:"";position:absolute;inset:-3px 0}
@@ -183,7 +183,7 @@ header.haut nav a::after,header.haut-site nav a::after,.barre-son a::after,.barr
 </style><style id="anime">
 .glisse{position:absolute;inset:0;z-index:1;background:#ff5b1f;pointer-events:none;transition:clip-path 250ms cubic-bezier(.77,0,.175,1)}.glisse span{position:absolute;display:flex;align-items:center;justify-content:center;white-space:nowrap;color:#1d1d1f}
 .a-glisse{position:relative}
-.patch .tab svg.rempli{position:absolute;margin:0;pointer-events:none;clip-path:inset(0 100% 0 0)}.patch .tab svg.rempli polyline{stroke:#ff5b1f!important}
+.patch .tab svg.rempli{position:absolute;margin:0;pointer-events:none;clip-path:inset(0 100% 0 0)}.patch .tab svg.rempli path{stroke:#ff5b1f!important}
 :root{interpolate-size:allow-keywords}
 details.mentions::details-content{height:0;overflow:clip;transition:height 160ms cubic-bezier(.23,1,.32,1),content-visibility 160ms allow-discrete}
 details.mentions[open]::details-content{height:auto;transition-duration:220ms}
@@ -271,7 +271,7 @@ details.mentions[open]::details-content{height:auto;transition-duration:220ms}
     var touche = false, t = 0, avant = 0;
     ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(function (e) { addEventListener(e, function () { touche = true; }, { once: true, passive: true }); });
     function pas(n) { t += avant ? Math.min(50, n - avant) / 1000 : 0; avant = n;
-      // départ vif puis long ralenti (29/12 : « plus rapide puis lent »), à l'ouverture comme à la fermeture
+      // départ vif puis long ralenti, à l'ouverture comme à la fermeture
       function vif(x) { return 1 - Math.pow(1 - Math.min(1, Math.max(0, x)), 4); }
       recul = vif((t - .1) / 1.8);
       ici = t < 2.4 ? vif((t - .4) / 1.3) : 1 - vif((t - 2.4)); peint(); if (t < 3.4) return requestAnimationFrame(pas);
