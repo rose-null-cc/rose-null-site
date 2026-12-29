@@ -365,7 +365,7 @@ details.mentions[open]::details-content{height:auto;transition-duration:220ms}
     function dessine() { var k = Math.round(ici * (N - 1)); if (k === vu || !I[k] || !I[k].complete || !I[k].naturalWidth) return; vu = k; x.clearRect(0, 0, 1200, 1000); x.drawImage(I[k], 0, 0); }
     // les images ne sont chargées qu'à l'approche de la section
     new IntersectionObserver(function (e, o) { if (!e[0].isIntersecting) return; o.disconnect();
-      for (var i = 0; i < N; i++) (function (i) { var m = new Image(); m.onload = function () { vu = -1; pret(); }; m.src = 'medias/eclate/e' + (i < 10 ? '0' : '') + i + '.webp'; I[i] = m; })(i);
+      for (var i = 0; i < N; i++) (function (i) { var m = new Image(); m.onload = function () { vu = -1; pret(); }; m.src = 'medias/eclate/e' + (i < 10 ? '0' : '') + i + '.webp?v=fdbc36d6'; I[i] = m; })(i);
     }, { rootMargin: '100% 0px' }).observe(Z);
     Z.appendChild(c); img.before(Z); img.hidden = true; img.style.display = 'none';
     // joué une seule fois, quand les images sont là et le boîtier bien à l'écran ; il reste monté
