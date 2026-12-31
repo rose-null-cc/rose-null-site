@@ -131,9 +131,8 @@ body { padding-bottom: calc(44px + env(safe-area-inset-bottom, 0px)) !important 
 .ap .grille{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:13px;max-width:1200px;margin:13px auto 21px}
 .ap .carte{grid-column:span 2;background:var(--zone);border-radius:28px;padding:34px 34px;text-align:center;color:inherit;text-decoration:none;overflow:hidden}
 .ap .carte:hover{color:inherit}.ap .carte p{color:var(--doux);margin:8px 0 0}.ap .carte em{display:block;font-style:normal;color:var(--lien);margin-top:8px}
-.ap .carte.mini{grid-column:span 2;display:flex;align-items:center;justify-content:center;min-height:64px;padding:8px 4px}.ap .mini h3{font-size:clamp(18px,3vw,24px)}
-.ap .double{grid-column:span 3}.ap .double img{display:block;width:100%;height:240px;object-fit:cover;border-radius:16px;margin-top:21px}
-@media(max-width:700px){.ap section{padding-top:55px}.ap .carte,.ap .double{grid-column:1/-1}.ap .chiffres{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ap .carte.mini{grid-column:span 2;display:flex;align-items:center;flex-direction:column;justify-content:center;min-height:64px;padding:26px 4px 22px}.ap .mini h3{font-size:clamp(18px,3vw,24px)}
+.ap .double{grid-column:span 3}@media(max-width:700px){.ap section{padding-top:55px}.ap .carte,.ap .double{grid-column:1/-1}.ap .chiffres{grid-template-columns:repeat(2,minmax(0,1fr))}
 .ap .lieux{display:grid;grid-template-columns:1fr 1fr;border-radius:24px;width:100%;max-width:343px}}
 
 .ap{margin-top:0}
@@ -164,11 +163,11 @@ body { padding-bottom: calc(44px + env(safe-area-inset-bottom, 0px)) !important 
 <div class="lieux" role="group" aria-label="Lieu"><button type="button" data-l="grotte" aria-pressed="true">la grotte</button><button type="button" data-l="phare" aria-pressed="false">le phare</button><button type="button" data-l="epave" aria-pressed="false">l’épave</button><button type="button" data-l="digue" aria-pressed="false">la digue</button></div>
 <div class="actions"><button class="jouer" type="button" aria-label="Lire" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="p" d="M7 4l13 8-13 8z"/><path class="s" d="M6 6h12v12H6z"/></svg></button><label class="dose">mix<input type="range" min="0" max="1" step=".01" value=".5"></label></div></section>
 <div class="grille">
-<a class="carte double" href="manuel/"><h3>Manuel</h3><p>Version 2.71</p><em>Lire ›</em><img src="medias/plans/p4.webp" alt="" loading="lazy" style="background:#000;object-fit:contain"></a>
-<a class="carte double" href="plugin/"><h3>Plugin</h3><p>Aurore, Souvenir, Trautonium et effets</p><em>Essayer ›</em><img src="medias/plugin/fenetre-aurore.webp" alt="" loading="lazy"></a>
-<a class="carte mini" href="sons/"><h3>Sons</h3></a>
-<a class="carte mini" href="update/"><h3>Versions</h3></a>
-<a class="carte mini" href="liens/"><h3>Liens</h3></a>
+<a class="carte double" href="manuel/"><span class="ic"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="currentColor" stroke="none" d="M22 12C17 8 11 8 6 10v27c5-2 11-2 16 2zM26 12c5-4 11-4 16-2v27c-5-2-11-2-16 2z"/></svg></span><h3>Manuel</h3><p>Version 2.71</p><em>Lire ›</em></a>
+<a class="carte double" href="plugin/"><span class="ic"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="17" stroke-width="4.2"/><path stroke-width="4.6" d="M24 24l8-9"/><circle fill="currentColor" stroke="none" cx="24" cy="24" r="4"/></svg></span><h3>Plugin</h3><p>Aurore, Souvenir, Trautonium et effets</p><em>Essayer ›</em></a>
+<a class="carte mini" href="sons/"><span class="ic"><svg viewBox="0 0 48 48" aria-hidden="true"><path stroke-width="4" d="M7 21v6M15.5 14v20M24 7v34M32.5 15v18M41 20v8"/></svg></span><h3>Sons</h3></a>
+<a class="carte mini" href="update/"><span class="ic"><svg viewBox="0 0 48 48" aria-hidden="true"><path stroke-width="4.4" d="M39 24a15 15 0 1 1-5-11.2M35 6v8h-8M24 17v8l6 4"/></svg></span><h3>Versions</h3></a>
+<a class="carte mini" href="liens/"><span class="ic"><svg viewBox="0 0 48 48" aria-hidden="true"><path stroke-width="4.6" d="M20 15h-5a9 9 0 0 0 0 18h5M28 15h5a9 9 0 0 1 0 18h-5M17 24h14"/></svg></span><h3>Liens</h3></a>
 </div></main><script>
 (function(){
 var R=document.querySelector('.ap'),j=R.querySelector('.maree .jouer'),mix=R.querySelector('input'),C=R.querySelector('.onde'),g=C.getContext('2d');
@@ -313,9 +312,15 @@ footer,.pied{font-family:"IBM Plex Mono",ui-monospace,Consolas,monospace!importa
 body *:not(pre):not(code){font-family:"IBM Plex Mono",ui-monospace,Consolas,monospace!important}
 body h1:not(pre):not(code),body h2:not(pre):not(code),body h3:not(pre):not(code),body .ap .chiffres b{font-family:"DejaVu Pd","IBM Plex Mono",ui-monospace,monospace!important}
 .ap .carte,.patch.maitre,.patch.son,.lc,.ap .chiffres{background:#fff!important;border:1px solid #000!important}
-@media(hover:hover) and (pointer:fine){.ap .carte:hover{background:var(--c4)!important}.ap .carte:hover *{color:#000!important}}
+@media(hover:hover) and (pointer:fine){.ap .carte:hover,.man-fin a:hover{background:var(--c4)!important}.ap .carte:hover *,.man-fin a:hover *{color:#000!important}}
 .haut-page{border-radius:980px!important}
 [data-stem] .bo,[data-stem] .msg,[data-stem] .obj{border-color:transparent!important} [data-stem] .msg{background:#f0f0f3!important}.patch.son[data-stem]{margin-bottom:6px;overflow:hidden}.plug .msg{background:#f0f0f3!important;border-color:transparent!important}button,.msg,.bo,summary,a.carte{transition:scale 160ms cubic-bezier(.23,1,.32,1)}button:active,.msg:active,.bo:active,summary:active{scale:.97;filter:brightness(.9)}a.carte:active{scale:.985}.emb-go:hover .play,.emb-go:focus-visible .play{color:#000!important}@media(prefers-reduced-motion:reduce){button,.msg,.bo,summary,a.carte{transition:none}}.patch .vrad{row-gap:8px!important}
+/* cartes de l'accueil en verre (31/12, Louis : « C ») : un fond de taches floues, des icônes sur carreaux translucides */
+.ap .carte,.man-fin a{background:rgba(255,255,255,.45)!important;border:1px solid #fff!important;box-shadow:inset 0 1px 0 #fff,0 0 0 1px rgba(29,29,31,.07),0 18px 40px -26px rgba(29,29,31,.4);backdrop-filter:blur(24px) saturate(160%);-webkit-backdrop-filter:blur(24px) saturate(160%)}
+.ap .grille,.wrap .man-fin,.wrap .sommaire{position:relative;isolation:isolate;margin-top:34px}
+.ap .grille::before,.man-fin::before,.sommaire::before{content:"";position:absolute;inset:-90px calc(50% - 50vw);z-index:-1;pointer-events:none;background:radial-gradient(ellipse 34% 40% at 20% 45%,rgba(255,139,92,.75),transparent),radial-gradient(ellipse 30% 34% at 84% 62%,rgba(255,122,69,.7),transparent),radial-gradient(ellipse 38% 30% at 42% 66%,rgba(120,160,195,.6),transparent)}
+.ap .ic,.man-fin .ic,.sommaire .ic{display:grid;place-items:center;width:66px;height:66px;margin:0 auto 14px;border-radius:22.5%;background:linear-gradient(150deg,rgba(255,255,255,.85),rgba(255,255,255,.25) 55%,rgba(255,255,255,.55));border:1px solid #fff;box-shadow:inset 0 2px 3px #fff,inset 0 -6px 14px rgba(255,91,31,.15),0 12px 24px -12px rgba(29,29,31,.35);color:var(--c4)}
+.ap .double .ic{width:92px;height:92px;margin-bottom:18px}.ap .ic svg,.man-fin .ic svg,.sommaire .ic svg{width:62%;height:62%;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 3px 3px rgba(185,58,10,.28))}
 .bo,.msg,.obj{background:#fff!important;border-color:#000!important}
 header.haut,header.haut-site{background:rgba(251,251,253,.86)!important;border-bottom-color:rgba(255,255,255,.6)}
 .barre-son{background:rgba(251,251,253,.86)!important;border-top:1px solid rgba(255,255,255,.7)!important}
@@ -330,13 +335,13 @@ header.haut,header.haut-site{background:rgba(251,251,253,.86)!important;border-b
 .patch .vr i,.clv .choix i{border-radius:50%!important;border-color:#000!important}
 .patch .vr[aria-checked=true] i,.clv [aria-checked=true] i{border-color:var(--c4)!important;background:var(--c4)!important;box-shadow:inset 0 0 0 3px #fff}
 .clv .tch{border-color:var(--grille)!important}
-header.haut,header.haut-site{margin-left:calc(50% - 50vw)!important;margin-right:calc(50% - 50vw)!important;padding-left:max(16px,calc(50vw - 512px))!important;padding-right:max(16px,calc(50vw - 512px))!important}
+header.haut,header.haut-site{max-width:none!important;margin-left:calc(50% - 50vw)!important;margin-right:calc(50% - 50vw)!important;padding-left:max(16px,calc(50vw - 512px))!important;padding-right:max(16px,calc(50vw - 512px))!important}
 .patch .vr i::before,.patch .vr i::after,.clv .choix i::before,.clv .choix i::after{display:none!important}
 .patch .vr i{background:#fff!important}
 .pd .msg::after{display:none!important}
 .patch .obj,.patch .cables,.patch span.msg,.tete-pd .lg,.tete-pd .n{display:none!important}
 .patch .bo.hslb,.patch .vrad,.patch .com{background:transparent!important;border:0!important;box-shadow:none!important;backdrop-filter:none;-webkit-backdrop-filter:none}
-@media(prefers-reduced-transparency:reduce){.ap .carte,.patch,.lc,.ap .chiffres,header.haut,header.haut-site,.barre-son,.bo,.msg{background:#f5f5f7!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}}
+@media(prefers-reduced-transparency:reduce){.ap .carte,.man-fin a,.patch,.lc,.ap .chiffres,header.haut,header.haut-site,.barre-son,.bo,.msg{background:#f5f5f7!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 /* zones tactiles : la zone touchable grandit, le dessin reste */
 header.haut nav a,header.haut-site nav a,.barre-son a,.barre-son button{position:relative}
