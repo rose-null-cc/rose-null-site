@@ -439,6 +439,11 @@ header.haut nav a::after,header.haut-site nav a::after,.barre-son a::after,.barr
 #contenu:focus{outline:none!important}
 /* façade du manuel sur téléphone : elle défile, comme le chemin du son, au lieu de rapetisser */
 @media(max-width:700px){.facade-l{overflow-x:auto}.facade-l svg{min-width:820px}}
+/* les derniers filets noirs passent au verre (01/01/27, Louis : « Oui, montre-moi ») : boîtes, choix, tuiles */
+.ap .chiffres,.patch.maitre,.patch.son,.lc,.lv-boutons a,.pd.plug .bascule button,.pd.plug .tuiles img,body .haut-page{background:linear-gradient(150deg,rgba(255,255,255,.92),rgba(255,255,255,.6) 55%,rgba(255,255,255,.85))!important;border:1px solid #fff!important;box-shadow:inset 0 1px 0 #fff,0 0 0 1px rgba(29,29,31,.09),0 14px 30px -20px rgba(29,29,31,.45)!important}
+.pd.plug .bascule button[aria-pressed=true]{background:var(--c4)!important}
+.patch .vr i,.clv .choix i{border-color:rgba(29,29,31,.28)!important}
+@media(hover:hover) and (pointer:fine){.lv-boutons a:hover{background:var(--c4)!important;color:#000!important}}
 </style><style id="anime">
 .glisse{position:absolute;inset:0;z-index:1;background:#ff5b1f;pointer-events:none;transition:clip-path 250ms cubic-bezier(.77,0,.175,1)}.glisse span{position:absolute;display:flex;align-items:center;justify-content:center;white-space:nowrap;color:#1d1d1f}
 .a-glisse{position:relative}
