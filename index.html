@@ -372,14 +372,14 @@ taille();
 })();</script>
 <footer class="pied">rose.null · version 2.71 · © 2026 Louis Rose, tous droits réservés</footer>
 <style id="theme">
-:root{--texte:"IBM Plex Mono",ui-monospace,Consolas,monospace;--mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;--display:"DejaVu Pd","IBM Plex Mono",ui-monospace,monospace;--encre:#1d1d1f;--noir:#1d1d1f;--doux:#6e6e73;--zone:#f5f5f7;--cadre:#e8e8ed;--grille:#d2d2d7;--c4:#ff5b1f;--lien:#b83b00}
+:root{--texte:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;--display:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;--encre:#1d1d1f;--noir:#1d1d1f;--doux:#6e6e73;--zone:#f5f5f7;--cadre:#e8e8ed;--grille:#d2d2d7;--c4:#ff5b1f;--lien:#b83b00}
 html{scroll-behavior:smooth}
 html,body{overflow-x:clip}
 body{font-family:var(--texte)!important;font-size:16px;background:#fff radial-gradient(#d4d4d4 1px,transparent 1px) -1px -1px/24px 24px!important}
-h1,h2,h3,.ap .chiffres b{font-family:"DejaVu Pd","IBM Plex Mono",ui-monospace,monospace;font-weight:400!important;letter-spacing:-.04em!important}
+h1,h2,h3,.ap .chiffres b{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;font-weight:600!important;letter-spacing:-.022em!important}
 header.haut,header.haut-site{position:sticky;top:0;z-index:20;background:rgba(251,251,253,.82)!important;backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid rgba(0,0,0,.08)}
-header.haut nav,header.haut-site nav{font-family:"IBM Plex Mono",ui-monospace,Consolas,monospace!important;font-size:13px!important;min-height:48px;align-items:center}
-.barre-son{background:rgba(251,251,253,.86)!important;backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);font-family:"IBM Plex Mono",ui-monospace,Consolas,monospace!important}
+header.haut nav,header.haut-site nav{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI Variable Text","Segoe UI",system-ui,sans-serif!important;font-size:13px!important;min-height:48px;align-items:center}
+.barre-son{background:rgba(251,251,253,.86)!important;backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI Variable Text","Segoe UI",system-ui,sans-serif!important}
 .io,.port{display:none!important}
 .bo,.msg,.obj{border-radius:980px!important;clip-path:none!important;border-color:var(--grille)!important}
 button.bo,.msg{min-height:36px}
@@ -389,9 +389,9 @@ button.bo,.msg{min-height:36px}
 .pd.plug img{border:0!important;border-radius:24px}
 a:hover{color:var(--lien)}
 :focus-visible{outline:3px solid var(--c4)!important;outline-offset:3px}
-footer,.pied{font-family:"IBM Plex Mono",ui-monospace,Consolas,monospace!important;font-size:12px!important;border-top:0!important}
-body *:not(pre):not(code){font-family:"IBM Plex Mono",ui-monospace,Consolas,monospace!important}
-body h1:not(pre):not(code),body h2:not(pre):not(code),body h3:not(pre):not(code),body .ap .chiffres b{font-family:"DejaVu Pd","IBM Plex Mono",ui-monospace,monospace!important}
+footer,.pied{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI Variable Text","Segoe UI",system-ui,sans-serif!important;font-size:12px!important;border-top:0!important}
+body *:not(pre):not(code){font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI Variable Text","Segoe UI",system-ui,sans-serif!important}
+body h1:not(pre):not(code),body h2:not(pre):not(code),body h3:not(pre):not(code),body .ap .chiffres b{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI Variable Text","Segoe UI",system-ui,sans-serif!important}
 .ap .carte,.patch.maitre,.patch.son,.lc,.ap .chiffres{background:#fff!important;border:1px solid #000!important}
 @media(hover:hover) and (pointer:fine){.ap .carte:hover,.man-fin a:hover,.rangee a:hover{background:var(--c4)!important}.ap .carte:hover *,.man-fin a:hover *,.rangee a:hover *{color:#000!important}}
 .haut-page{border-radius:980px!important}
@@ -444,6 +444,14 @@ header.haut nav a::after,header.haut-site nav a::after,.barre-son a::after,.barr
 .pd.plug .bascule button[aria-pressed=true]{background:var(--c4)!important}
 .patch .vr i,.clv .choix i{border-color:rgba(29,29,31,.28)!important}
 @media(hover:hover) and (pointer:fine){.lv-boutons a:hover{background:var(--c4)!important;color:#000!important}}
+/* une police, trois tailles (01/01/27, Louis) : grand = titres, moyen = sous-titres et entrées, petit = tout le reste ; les schémas en SVG gardent leurs proportions */
+:root{--t1:15px;--t2:clamp(19px,2.4vw,24px);--t3:clamp(44px,8vw,72px)}
+:root:root body,:root:root body *:not(svg *){font-size:var(--t1)!important}
+:root:root:root body h1,:root:root:root body h2,:root:root:root body h1 *,:root:root:root body h2 *,:root:root:root body .ap .chiffres b,:root:root:root body .cnv-l{font-size:var(--t3)!important;line-height:1.07}
+:root:root:root body h3,:root:root:root body h3 *,:root:root:root body .sous,:root:root:root body .intro,:root:root:root body .rangee a{font-size:var(--t2)!important}
+body .patch.maitre .cnv-l{line-height:1.25!important;margin-bottom:0!important}body .patch.maitre .sur{margin-top:4px!important}
+@media(max-width:700px){body .titre{flex-wrap:wrap!important;row-gap:8px}}
+@media(max-width:420px){body .barre-son .eq{display:none!important}body .barre-son .lect{gap:6px!important}body .barre-son>a:first-child{display:none!important}}
 </style><style id="anime">
 .glisse{position:absolute;inset:0;z-index:1;background:#ff5b1f;pointer-events:none;transition:clip-path 250ms cubic-bezier(.77,0,.175,1)}.glisse span{position:absolute;display:flex;align-items:center;justify-content:center;white-space:nowrap;color:#1d1d1f}
 .a-glisse{position:relative}
